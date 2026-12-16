@@ -57,6 +57,23 @@ Hier steht der motivierende Text, der auf der Seite beim Drüberfahren erscheint
 - **Uhrzeit** – für ganztägige Termine ohne feste Uhrzeit.
 - Alles andere ist der **Motivationstext** („Warum mitmachen?“).
 
+## Formular „Mitmachen & Ideen“ einrichten (einmalig, ca. 5 Minuten)
+
+Bewohner können Ideen, Hinweise oder „Ich möchte mitmachen“ senden – anonym oder mit Namen. Die Meldungen landen als neue Zeilen in einer Google-Tabelle des Ortsrats.
+
+1. Neue Google-Tabelle anlegen, z. B. „Redderse Live – Meldungen“.
+2. In der Tabelle: **Erweiterungen → Apps Script**.
+3. Den vorhandenen Code löschen und den Inhalt von [`google-skript/Formular.gs`](google-skript/Formular.gs) einfügen → Speichern.
+4. **Bereitstellen → Neue Bereitstellung** → Typ **Web-App**:
+   - Ausführen als: **Ich**
+   - Zugriff: **Jeder**
+   → **Bereitstellen** und den Zugriff erlauben.
+5. Die angezeigte **Web-App-URL** kopieren (endet auf `/exec`).
+6. Hier auf GitHub `einstellungen.json` öffnen → Stift → URL bei `"formular_url"` einfügen → **Commit changes**.
+
+**Benachrichtigung per E-Mail:** Im Skript oben bei `const BENACHRICHTIGEN = "";` die E-Mail-Adresse(n) eintragen (z. B. die künftige Ortsrat-Adresse), speichern und unter **Bereitstellen → Bereitstellungen verwalten → Bearbeiten → Version: Neue Version** neu bereitstellen.
+**Ortsrat einbinden:** Die Tabelle über „Freigeben“ mit den Ortsratsmitgliedern teilen. Spalte „Status“ (neu / in Arbeit / erledigt) und „Notiz Ortsrat“ helfen beim Nachhalten.
+
 ## Sofort veröffentlichen
 
 Nicht 30 Minuten warten? Auf GitHub → **Actions** → „Kalender aktualisieren & veröffentlichen“ → **Run workflow**. Nach ca. 1 Minute ist die Seite aktuell.
@@ -65,6 +82,7 @@ Nicht 30 Minuten warten? Auf GitHub → **Actions** → „Kalender aktualisiere
 
 - `index.html` – die Seite
 - `daten/termine.json` – die aktuellen Termine (wird automatisch erzeugt)
-- `einstellungen.json` – Kalender-Link(s)
+- `einstellungen.json` – Kalender-Link(s) und Formular-Adresse
+- `google-skript/Formular.gs` – Skript für die Google-Tabelle mit den Meldungen
 - `scripts/kalender.py` – holt die Termine und filtert private heraus
 - `bilder/` – Wappen und Dorf-Zeichnung aus dem Flyer

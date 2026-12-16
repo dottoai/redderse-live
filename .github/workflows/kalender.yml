@@ -44,7 +44,7 @@ jobs:
       - name: Seite zusammenstellen
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html einstellungen.json _site/
           cp -r bilder daten _site/
           touch _site/.nojekyll
 

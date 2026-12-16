@@ -52,6 +52,7 @@
     a { color: var(--green-dark); }
     button { font: inherit; cursor: pointer; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.1rem; }
+    [hidden] { display: none !important; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 6px; }
 
@@ -167,6 +168,34 @@
     .contact .links { display: flex; flex-direction: column; gap: .2rem; margin-top: .6rem; font-size: .92rem; }
     .contact .links a { text-decoration: none; font-weight: 600; word-break: break-all; }
     .contact .links a:hover { text-decoration: underline; }
+
+    /* ---------- Mitmachen & Ideen ---------- */
+    .idea-wrap { background: var(--surface); border: 1px solid var(--border); border-top: 6px solid var(--green); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem 1.6rem; max-width: 820px; }
+    .idea-types { border: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-bottom: 1.2rem; }
+    .idea-types legend { font-weight: 800; margin-bottom: .6rem; }
+    .type-card { position: relative; cursor: pointer; }
+    .type-card input { position: absolute; opacity: 0; }
+    .type-card span { display: block; height: 100%; border: 2px solid var(--border); border-radius: 12px; padding: .75rem .9rem; transition: border-color .15s, background .15s; }
+    .type-card b { display: block; font-size: .98rem; }
+    .type-card small { color: var(--muted); font-size: .84rem; }
+    .type-card input:checked + span { border-color: var(--green); background: var(--green-soft); }
+    .type-card input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 2px; }
+    .field { display: flex; flex-direction: column; gap: .3rem; margin-bottom: 1rem; }
+    .field label { font-weight: 700; font-size: .95rem; }
+    .field .opt { font-weight: 400; color: var(--muted); }
+    .field input, .field select, .field textarea { font: inherit; font-size: 16px; border: 1px solid #cfd6cf; border-radius: 10px; padding: .6rem .75rem; background: #fff; color: var(--text); width: 100%; }
+    .field textarea { resize: vertical; min-height: 120px; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(63,143,58,.18); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+    .anon { display: flex; align-items: center; gap: .45rem; font-size: .95rem; margin-bottom: 1rem; cursor: pointer; }
+    .anon input { width: 18px; height: 18px; accent-color: var(--green); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .privacy { font-size: .82rem; color: var(--muted); margin-bottom: .8rem; }
+    .form-msg { font-size: .92rem; font-weight: 700; color: #a3361f; min-height: 1.2em; margin-bottom: .5rem; }
+    .form-msg:empty { display: none; }
+    .idea-done { text-align: center; padding: 1.5rem .5rem; }
+    .idea-done h3 { font-size: 1.5rem; color: var(--green-dark); margin-bottom: .4rem; }
+    .idea-done p { color: #33443a; margin-bottom: 1rem; }
 
     /* ---------- Info ---------- */
     .kicker { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: .5rem; }
@@ -287,6 +316,10 @@
       .facts dd { margin-bottom: .45rem; }
       .club-actions .btn { width: 100%; justify-content: center; padding: .8rem 1rem; }
       .service { grid-template-columns: 1fr; }
+      .idea-wrap { padding: 1.1rem 1rem; }
+      .idea-types { grid-template-columns: 1fr; gap: .5rem; }
+      .field-row { grid-template-columns: 1fr; }
+      #ideaSubmit { width: 100%; justify-content: center; padding: .85rem 1rem; }
       .info { grid-template-columns: 1fr; padding: 1.4rem 1.2rem; border-radius: 22px; margin-top: 2rem; }
       .info-wappen { display: none; }
       .info .actions { flex-direction: column; }
@@ -297,7 +330,7 @@
 
     @media print {
       :root { --base: 12px; }
-      .topbar, .controls, .village, .mini, .w-hint, .w-pitch, .info .actions, .next, .toast, .section-head .btn { display: none !important; }
+      .topbar, .controls, .village, .mini, .w-hint, .w-pitch, #mitmachen, .club-actions, .info .actions, .next, .toast, .section-head .btn { display: none !important; }
       body { background: #fff; }
       .hero { padding-top: 0; }
       .event.past { opacity: 1; }
@@ -320,6 +353,7 @@
         <a href="#termine">Termine</a>
         <a href="#woechentlich">Wöchentlich</a>
         <a href="#vereine">Vereine &amp; Orte</a>
+        <a href="#mitmachen">Mitmachen</a>
         <a href="#service">Gut zu wissen</a>
         <a href="#kontakte">Ansprechpartner</a>
         <button class="pill-btn" id="largeBtn" type="button" aria-pressed="false">A+ Große Schrift</button>
@@ -390,6 +424,72 @@
         <div class="clubs">
           <div class="club-list" id="clubList" role="tablist" aria-label="Vereine und Orte"></div>
           <div class="club-panel" id="clubPanel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="mitmachen" aria-labelledby="mitmachenH">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="mitmachenH">Mitmachen &amp; Ideen</h2>
+            <p>Du hast eine Idee, dir ist etwas aufgefallen oder du möchtest dich engagieren? Sag es dem Ortsrat – gern auch anonym.</p>
+          </div>
+        </div>
+        <div class="idea-wrap">
+          <form class="idea" id="ideaForm" novalidate>
+            <fieldset class="idea-types">
+              <legend>Worum geht es?</legend>
+              <label class="type-card"><input type="radio" name="art" value="Idee" checked /><span><b>Ich habe eine Idee</b><small>für unser Dorf</small></span></label>
+              <label class="type-card"><input type="radio" name="art" value="Verbesserung" /><span><b>Mir ist etwas aufgefallen</b><small>Hinweis oder Verbesserung</small></span></label>
+              <label class="type-card"><input type="radio" name="art" value="Mitmachen" /><span><b>Ich möchte mitmachen</b><small>mich engagieren oder helfen</small></span></label>
+            </fieldset>
+
+            <div class="field" id="bereichField" hidden>
+              <label for="bereich">Wo möchtest du mitmachen?</label>
+              <select id="bereich" name="bereich">
+                <option value="Egal – überall, wo Hilfe gebraucht wird">Egal – überall, wo Hilfe gebraucht wird</option>
+                <option>Freiwillige Feuerwehr Redderse</option>
+                <option>Sport &amp; SSG Redderse</option>
+                <option>DRK-Ortsverein Redderse</option>
+                <option>Liederkranz Redderse</option>
+                <option>Kapellengemeinde &amp; DGH</option>
+                <option>Ortsrat Redderse</option>
+                <option>Dorfveranstaltungen (z. B. Feste, Aufräumaktion)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="nachricht" id="nachrichtLabel">Deine Idee</label>
+              <textarea id="nachricht" name="nachricht" rows="5" maxlength="3000" required placeholder="Beschreibe kurz, worum es geht …"></textarea>
+            </div>
+
+            <label class="anon"><input type="checkbox" id="anonym" /> Anonym senden (ohne Name und Kontakt)</label>
+
+            <div class="field-row" id="personFields">
+              <div class="field">
+                <label for="name">Name <span class="opt">(freiwillig)</span></label>
+                <input id="name" name="name" type="text" maxlength="100" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="kontakt">Telefon oder E-Mail <span class="opt" id="kontaktOpt">(freiwillig)</span></label>
+                <input id="kontakt" name="kontakt" type="text" maxlength="150" autocomplete="email" />
+              </div>
+            </div>
+
+            <!-- Spam-Schutz: dieses Feld bleibt für Menschen unsichtbar -->
+            <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+            <p class="privacy">Deine Angaben gehen nur an den Ortsrat Redderse und werden in einer Google-Tabelle des Ortsrats gespeichert (Anbieter: Google). Name und Kontakt nutzen wir nur, um dir zu antworten – für Ideen und Hinweise kannst du sie auch weglassen.</p>
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+            <button class="btn" type="submit" id="ideaSubmit">Absenden</button>
+          </form>
+
+          <div class="idea-done" id="ideaDone" hidden tabindex="-1">
+            <h3>Danke dir!</h3>
+            <p id="ideaDoneText">Deine Nachricht ist beim Ortsrat angekommen.</p>
+            <button class="btn ghost" type="button" id="ideaAgain">Noch etwas senden</button>
+          </div>
         </div>
       </div>
     </section>
@@ -781,14 +881,14 @@
 
 
     /* ---------- Vereine & Orte (aus dem Dorf-Baukasten) ---------- */
-    const ORTSRAT_MAIL = "ortsrat.redderse@gehrden.de";
+    const ORTSRAT_KONTAKT = "Über das Formular „Mitmachen & Ideen“ (E-Mail-Adresse folgt)";
     const CLUBS = [
       { id: "neu", titel: "Neu in Redderse", kurz: "Direkter Draht zum Ortsrat & offener Einstieg ins Dorfleben.", rubrik: "Herzlich willkommen",
         absaetze: [
           "Herzlich willkommen in Redderse (Stadt Gehrden)! Unsere Dorfveranstaltungen und die regelmäßigen Vereinsangebote stehen ausdrücklich allen Einwohnerinnen und Einwohnern offen – auch ganz ohne Vereinsmitgliedschaft.",
           "Diese Terminseite bündelt alle wichtigen Termine, Angebote und Ansprechstellen für Jung und Alt an einem Ort."
         ],
-        fakten: [["Ortsbürgermeister", "Lutz Genzky"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm"], ["Kontakt Ortsrat", ORTSRAT_MAIL]],
+        fakten: [["Ortsbürgermeister", "Lutz Genzky"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm"], ["Kontakt Ortsrat", ORTSRAT_KONTAKT]],
         link: { label: "Alle Wochenangebote ansehen", ziel: "#woechentlich", gruppe: "alle" }, idee: true },
       { id: "feuerwehr", titel: "Freiwillige Feuerwehr Redderse", kurz: "Aktive Wehr, Jugendfeuerwehr & Dienstabende am Gerätehaus.", rubrik: "Sicherheit & Kameradschaft",
         absaetze: [
@@ -830,7 +930,7 @@
           "Der Ortsrat Redderse vertritt die Anliegen unserer Ortschaft gegenüber der Stadt Gehrden und unterstützt Vereine, Nachbarschaften sowie gemeinschaftliche Projekte.",
           "Ob bei öffentlichen Ortsratssitzungen, im lockeren Stuhlkreis oder bei der Ortsbegehung – bring dich gerne ein!"
         ],
-        fakten: [["Ortsbürgermeister", "Lutz Genzky"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm"], ["E-Mail", ORTSRAT_MAIL]],
+        fakten: [["Ortsbürgermeister", "Lutz Genzky"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm"], ["Kontakt", ORTSRAT_KONTAKT]],
         link: { label: "Ortsrat-Termine zeigen", ziel: "#termine", gruppe: "ortsrat" }, idee: true }
     ];
 
@@ -862,7 +962,7 @@
         <dl class="facts">${c.fakten.map(([l, v]) => `<dt>${esc(l)}</dt><dd>${factValue(v)}</dd>`).join("")}</dl>
         <div class="club-actions">
           <button class="btn ghost" type="button" data-goto="${c.link.ziel}" data-gruppe="${c.link.gruppe}">${esc(c.link.label)}</button>
-          ${c.idee ? `<a class="btn ghost" href="mailto:${ORTSRAT_MAIL}?subject=${encodeURIComponent("Idee für Redderse")}">Idee an den Ortsrat</a>` : ""}
+          ${c.idee ? `<button class="btn" type="button" data-idee="idee">Idee an den Ortsrat</button>` : `<button class="btn" type="button" data-idee="mitmachen" data-bereich="${esc(c.titel)}">Ich möchte mitmachen</button>`}
         </div>`;
       // Handy: Details direkt unter den angetippten Verein schieben
       const btn = document.getElementById("club-" + c.id);
@@ -902,7 +1002,7 @@
         { label: "Abfuhrtermine (aha)", hinweis: "Restmüll, Bio, Papier und Gelbe Tonne", link: "https://www.aha-region.de/abholtermine/abfuhrkalender", linkText: "Abfuhrkalender öffnen" }
       ] },
       { gruppe: "Im Ort", c: "m1", items: [
-        { label: "Ortsrat Redderse", wert: ORTSRAT_MAIL },
+        { label: "Ortsrat Redderse", hinweis: "Ideen, Hinweise und Anliegen", link: "#mitmachen", linkText: "Zum Formular „Mitmachen & Ideen“", intern: true },
         { label: "Dorfgemeinschaftshaus (DGH)", hinweis: "Tivoli 1, 30989 Gehrden-Redderse" },
         { label: "Kapelle Redderse", hinweis: "Obernfeldstraße 11, 30989 Gehrden-Redderse" },
         { label: "Feuerwehrgerätehaus", hinweis: "Wiesenstraße, 30989 Gehrden-Redderse" }
@@ -920,7 +1020,7 @@
               const href = isMail ? "mailto:" + it.wert : "tel:" + it.wert.replace(/[\s-]/g, "");
               vals.push(`<a class="${it.gross ? "big" : ""}" href="${href}">${esc(it.wert)}</a>`);
             }
-            if (it.link) vals.push(`<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkText)} ›</a>`);
+            if (it.link) vals.push(`<a href="${esc(it.link)}"${it.intern ? "" : ` target="_blank" rel="noopener"`}>${esc(it.linkText)} ›</a>`);
             return `<div class="service-item">
               <div class="lbl">${esc(it.label)}</div>
               ${it.hinweis ? `<div class="hint">${esc(it.hinweis)}</div>` : ""}
@@ -928,6 +1028,86 @@
             </div>`;
           }).join("")}
         </div>`).join("");
+    }
+
+
+    /* ---------- Mitmachen & Ideen (Formular -> Google-Tabelle des Ortsrats) ---------- */
+    let FORM_URL = "";
+    const ideaForm = $("#ideaForm");
+    const LABELS = { Idee: "Deine Idee", Verbesserung: "Was ist dir aufgefallen?", Mitmachen: "Erzähl kurz, wobei du helfen möchtest" };
+
+    function updateIdeaForm() {
+      const art = ideaForm.art.value;
+      const anon = $("#anonym").checked;
+      $("#bereichField").hidden = art !== "Mitmachen";
+      $("#nachrichtLabel").textContent = LABELS[art];
+      $("#anonym").disabled = art === "Mitmachen";
+      if (art === "Mitmachen") $("#anonym").checked = false;
+      $(".anon").style.opacity = art === "Mitmachen" ? ".5" : "";
+      $("#personFields").hidden = anon && art !== "Mitmachen";
+      $("#kontaktOpt").textContent = art === "Mitmachen" ? "(damit wir uns melden können)" : "(freiwillig)";
+    }
+    ideaForm.addEventListener("change", updateIdeaForm);
+    $("#anonym").addEventListener("change", updateIdeaForm);
+
+    // Knöpfe "Idee an den Ortsrat" / "Ich möchte mitmachen" bei den Vereinen
+    document.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-idee]");
+      if (!b) return;
+      ideaForm.querySelector(`input[name="art"][value="${b.dataset.idee === "mitmachen" ? "Mitmachen" : "Idee"}"]`).checked = true;
+      if (b.dataset.bereich) {
+        const opt = [...$("#bereich").options].find((o) => o.text === b.dataset.bereich);
+        if (opt) $("#bereich").value = opt.value;
+      }
+      updateIdeaForm();
+      $("#mitmachen").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => $("#nachricht").focus({ preventScroll: true }), 500);
+    });
+
+    ideaForm.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const msg = $("#formMsg");
+      msg.textContent = "";
+      const art = ideaForm.art.value;
+      const nachricht = $("#nachricht").value.trim();
+      const anon = $("#anonym").checked && art !== "Mitmachen";
+      const kontakt = anon ? "" : $("#kontakt").value.trim();
+      if (nachricht.length < 5) { msg.textContent = "Bitte schreib kurz, worum es geht."; $("#nachricht").focus(); return; }
+      if (art === "Mitmachen" && !kontakt) { msg.textContent = "Bitte gib Telefon oder E-Mail an, damit sich jemand bei dir melden kann."; $("#kontakt").focus(); return; }
+      if (!FORM_URL) { msg.textContent = "Das Formular wird gerade eingerichtet – bitte versuch es in Kürze noch einmal."; return; }
+      if (ideaForm.website.value) return; // Spam
+
+      const body = new URLSearchParams({
+        art,
+        bereich: art === "Mitmachen" ? $("#bereich").value : "",
+        nachricht,
+        name: anon ? "" : $("#name").value.trim(),
+        kontakt,
+        anonym: anon ? "ja" : "nein",
+        seite: "Redderse Live"
+      });
+      const btn = $("#ideaSubmit");
+      btn.disabled = true; btn.textContent = "Wird gesendet …";
+      try {
+        await fetch(FORM_URL, { method: "POST", mode: "no-cors", body });
+        $("#ideaDoneText").textContent = art === "Mitmachen"
+          ? "Schön, dass du dabei sein möchtest! Der Ortsrat meldet sich bei dir."
+          : "Deine Nachricht ist beim Ortsrat angekommen. Vielen Dank, dass du dich für Redderse einbringst!";
+        ideaForm.hidden = true; $("#ideaDone").hidden = false; $("#ideaDone").focus();
+        ideaForm.reset(); updateIdeaForm();
+      } catch (err) {
+        msg.textContent = "Das hat leider nicht geklappt. Bitte prüfe deine Internetverbindung und versuch es noch einmal.";
+      } finally {
+        btn.disabled = false; btn.textContent = "Absenden";
+      }
+    });
+    $("#ideaAgain").addEventListener("click", () => { $("#ideaDone").hidden = true; ideaForm.hidden = false; $("#nachricht").focus(); });
+
+    async function loadSettings() {
+      try {
+        const res = await fetch("einstellungen.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) FORM_URL = String((await res.json()).formular_url || "").trim();
+      } catch (_) {}
     }
 
     /* ---------- Kopfbereich (Jahr, Zeitraum, Stand) ---------- */
@@ -961,6 +1141,8 @@
       renderContacts();
       renderClubs();
       renderService();
+      updateIdeaForm();
+      loadSettings();
       try {
         const res = await fetch("daten/termine.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error(res.status);
