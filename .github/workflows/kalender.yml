@@ -1,0 +1,59 @@
+name: Kalender aktualisieren & veröffentlichen
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # alle 30 Minuten
+  workflow_dispatch:          # Knopf "Run workflow" = sofort veröffentlichen
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  aktualisieren:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Termine aus Google Kalender holen (private Termine werden weggelassen)
+        run: |
+          pip install -q -r scripts/requirements.txt
+          python scripts/kalender.py
+
+      - name: Geänderte Termine speichern
+        run: |
+          if [ -n "$(git status --porcelain daten/termine.json)" ]; then
+            git config user.name "Redderse Live Bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add daten/termine.json
+            git commit -m "Termine aktualisiert"
+            git push
+          fi
+
+      - name: Seite zusammenstellen
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r bilder daten _site/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

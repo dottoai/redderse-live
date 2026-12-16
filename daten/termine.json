@@ -1,0 +1,228 @@
+{
+  "stand": "2026-12-16T20:12:04.856Z",
+  "quelle": "flyer",
+  "termine": [
+    {
+      "date": "2027-01-24",
+      "time": "10:00",
+      "end": "16:00",
+      "title": "Familiengottesdienst",
+      "desc": "anschließend Wanderung nach Lemmie und Grünkohlessen",
+      "place": "Kapelle",
+      "group": "kapelle",
+      "pitch": "Gemeinsam ins neue Jahr starten: Erst ein Gottesdienst für Groß und Klein, dann frische Luft auf dem Weg nach Lemmie – und zur Belohnung ein deftiges Grünkohlessen. Besser kann ein Wintersonntag kaum werden."
+    },
+    {
+      "date": "2027-02-06",
+      "time": "19:00",
+      "title": "Quiz-Night",
+      "place": "DGH",
+      "group": "dorf",
+      "pitch": "Wer weiß mehr? Schnapp dir Nachbarn, Freunde oder Familie und rätselt euch gemeinsam durch den Abend. Gewinnen ist schön, mitlachen ist besser."
+    },
+    {
+      "date": "2027-02-12",
+      "time": "18:30",
+      "title": "Jahreshauptversammlung FFW",
+      "place": "DGH",
+      "group": "feuerwehr",
+      "pitch": "Die Feuerwehr ist für uns alle da. Hier erfährst du aus erster Hand, was im letzten Jahr los war und was ansteht. Zeig mit deinem Besuch, dass dir unsere Wehr am Herzen liegt."
+    },
+    {
+      "date": "2027-02-21",
+      "time": "15:00",
+      "title": "Bücherbörse im Dorfcafé",
+      "place": "DGH",
+      "group": "dorf",
+      "pitch": "Stöbern, tauschen, schmökern: Bring ausgelesene Bücher mit und nimm neue Lieblingsgeschichten mit nach Hause. Dazu nette Gespräche im Dorfcafé – der perfekte Sonntagnachmittag."
+    },
+    {
+      "date": "2027-03-01",
+      "time": "19:00",
+      "title": "Ortsratssitzung",
+      "place": "DGH",
+      "group": "ortsrat",
+      "pitch": "Hier wird besprochen, was in Redderse passiert. Komm vorbei, hör zu und bring deine Fragen mit – Demokratie lebt vom Mitmachen, gerade im eigenen Dorf."
+    },
+    {
+      "date": "2027-03-06",
+      "time": "19:00",
+      "title": "Jahreshauptversammlung SSG",
+      "place": "DGH",
+      "group": "vereine",
+      "pitch": "Sport verbindet – und die SSG macht es möglich. Erfahre, was im Verein läuft, bring deine Ideen ein und gestalte das Sportangebot im Dorf mit."
+    },
+    {
+      "date": "2027-03-12",
+      "time": "18:00",
+      "title": "Jahreshauptversammlung DRK",
+      "place": "DGH",
+      "group": "vereine",
+      "pitch": "Helfen ist Ehrensache. Beim DRK-Ortsverband erfährst du, was das Team das Jahr über leistet und wie du dich einbringen kannst. Jede helfende Hand zählt."
+    },
+    {
+      "date": "2027-03-20",
+      "time": "09:00",
+      "end": "12:00",
+      "title": "Redderse räumt auf",
+      "place": "Treffen am DGH",
+      "group": "ortsrat",
+      "pitch": "Ein sauberes Dorf ist ein schönes Dorf. Pack mit an, triff deine Nachbarn und sieh am Ende, was wir gemeinsam geschafft haben. Jede Hand macht einen Unterschied."
+    },
+    {
+      "date": "2027-03-25",
+      "time": "19:00",
+      "title": "Kniffelturnier",
+      "place": "DGH",
+      "group": "dorf",
+      "pitch": "Würfelglück und ein bisschen Taktik: Beim Kniffelturnier ist alles drin, vom Kniffel im ersten Wurf bis zum spannenden Finale. Würfel mit und genieß einen geselligen Abend."
+    },
+    {
+      "date": "2027-03-25",
+      "time": "19:00",
+      "end": "20:00",
+      "title": "Gottesdienst",
+      "place": "Kapelle",
+      "group": "kapelle",
+      "pitch": "Ein ruhiger Moment vor den Feiertagen: Stimm dich gemeinsam mit der Dorfgemeinschaft in unserer Kapelle auf Ostern ein."
+    },
+    {
+      "date": "2027-03-27",
+      "time": null,
+      "title": "Osterfeuer",
+      "timeText": "Bei Einbruch der Dunkelheit",
+      "place": null,
+      "group": "dorf",
+      "pitch": "Wenn es dunkel wird, lodern die Flammen: Wärme, Funkenflug und gute Gespräche am Feuer – ein Abend, der das ganze Dorf zusammenbringt."
+    },
+    {
+      "date": "2027-03-29",
+      "time": "10:00",
+      "end": "11:00",
+      "title": "Osterkörbchen suchen",
+      "place": "Kapelle",
+      "group": "kapelle",
+      "pitch": "Wo hat sich der Osterhase nur versteckt? Für die Kinder beginnt der Ostermontag mit einer spannenden Suche – leuchtende Augen garantiert."
+    },
+    {
+      "date": "2027-03-29",
+      "time": "11:00",
+      "end": "12:00",
+      "title": "Ostergottesdienst",
+      "place": "Kapelle",
+      "group": "kapelle",
+      "pitch": "Ostern gemeinsam feiern: Ein festlicher Gottesdienst in unserer Kapelle, der Hoffnung und Freude ins Dorf bringt. Komm vorbei und feier mit."
+    },
+    {
+      "date": "2027-04-12",
+      "time": "19:00",
+      "title": "Stuhlkreis",
+      "desc": "Bürgerrunde mit dem Ortsrat",
+      "place": "DGH",
+      "group": "ortsrat",
+      "pitch": "Deine Meinung zählt! Ganz ungezwungen im Kreis mit dem Ortsrat sprechen – über Ideen, Wünsche und alles, was dich im Dorf bewegt."
+    },
+    {
+      "date": "2027-04-30",
+      "time": "17:30",
+      "end": "21:30",
+      "title": "Maibaum aufstellen",
+      "place": "DGH",
+      "group": "dorf",
+      "pitch": "Ein echtes Dorf-Highlight: Gemeinsam packen wir an und stellen den Maibaum auf. Sei dabei, wenn er in die Höhe geht, und feier danach mit."
+    },
+    {
+      "date": "2027-05-06",
+      "time": "11:00",
+      "end": "17:00",
+      "title": "Himmelfahrts-Grillfete",
+      "place": "Gerätehaus FFW",
+      "group": "feuerwehr",
+      "pitch": "Grill an, Feiertag genießen: Das Dorf trifft sich am Gerätehaus. Leckeres vom Grill und beste Gesellschaft – da darfst du nicht fehlen."
+    },
+    {
+      "date": "2027-05-22",
+      "time": "11:00",
+      "title": "Ortsbegehung",
+      "desc": "mit dem Ortsrat",
+      "place": "Treffen am DGH",
+      "group": "ortsrat",
+      "pitch": "Mit offenen Augen durchs Dorf: Zeig dem Ortsrat, wo es hakt und was schöner werden kann. Gemeinsam unterwegs sehen wir mehr."
+    },
+    {
+      "date": "2027-06-18",
+      "time": "18:00",
+      "end": "23:00",
+      "title": "Bowle trifft Bratwurst",
+      "place": "DGH",
+      "group": "dorf",
+      "pitch": "Der Sommer kann kommen! Fruchtige Bowle, Bratwurst vom Grill und ein lauer Abend mit netten Leuten – so feiert Redderse den Start in die warme Jahreszeit."
+    }
+  ],
+  "woechentlich": [
+    {
+      "weekday": 1,
+      "title": "Fitness",
+      "from": "18:30",
+      "to": "19:30",
+      "place": "DGH",
+      "group": "vereine",
+      "pitch": "Der perfekte Start in die Woche! Eine Stunde Bewegung, gute Laune und nette Leute aus dem Dorf – ganz egal, wie fit du gerade bist. Sportsachen einpacken und einfach vorbeikommen."
+    },
+    {
+      "weekday": 2,
+      "title": "Yoga",
+      "from": "18:00",
+      "to": "19:00",
+      "place": "DGH",
+      "group": "vereine",
+      "pitch": "Durchatmen, abschalten, ankommen. Nach einem langen Tag tut eine Stunde nur für dich richtig gut. Ob Anfänger oder geübt – roll die Matte aus und mach einfach mit."
+    },
+    {
+      "weekday": 2,
+      "title": "Tischtennis",
+      "from": "19:00",
+      "to": "22:00",
+      "place": "DGH",
+      "group": "vereine",
+      "pitch": "Schläger raus, Spaß rein! Ob Schmetterball-Profi oder erstes Ping-Pong – an der Platte zählt der Spaß. Komm vorbei und spiel eine Runde mit."
+    },
+    {
+      "weekday": 3,
+      "title": "Kinderturnen (4 bis 6 Jahre)",
+      "from": "15:45",
+      "to": "16:45",
+      "place": "DGH oder bei schönem Wetter auf dem Boka",
+      "group": "vereine",
+      "pitch": "Toben, klettern, balancieren! Hier können sich die Kleinen so richtig austoben, Neues ausprobieren und Freundschaften schließen. Bei Sonne geht’s raus auf den Boka."
+    },
+    {
+      "weekday": 3,
+      "title": "Fitness",
+      "from": "19:00",
+      "to": "20:00",
+      "place": "DGH",
+      "group": "vereine",
+      "pitch": "Halbzeit der Woche – Zeit für dich! Gemeinsam schwitzen, lachen und dranbleiben macht im Team einfach mehr Spaß. Schau vorbei, wir freuen uns auf dich."
+    },
+    {
+      "weekday": 3,
+      "title": "Jugendfeuerwehr und Kleinlöschmeisterdienst",
+      "from": null,
+      "to": null,
+      "note": "zweiwöchentlich",
+      "place": "Gerätehaus FFW",
+      "group": "feuerwehr",
+      "pitch": "Teamgeist, Technik und echte Abenteuer! Hier lernst du, wie die Feuerwehr arbeitet, und erlebst eine Gemeinschaft, die zusammenhält. Neugierig? Komm zum Reinschnuppern vorbei."
+    },
+    {
+      "weekday": 4,
+      "title": "Liederkranz Probe",
+      "from": "19:00",
+      "to": "21:00",
+      "place": "DGH",
+      "group": "vereine",
+      "pitch": "Singen macht glücklich! Ob geübte Stimme oder Duschsänger – im Liederkranz zählen die Freude an der Musik und die Gemeinschaft. Neue Stimmen sind herzlich willkommen."
+    }
+  ]
+}

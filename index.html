@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3f8f3a" />
+  <title>Redderse Live – Veranstaltungen 2027</title>
+  <meta name="description" content="Das ist los in unserem Dorf: Alle Veranstaltungen, wöchentlichen Termine und Ansprechpartner in Redderse." />
+  <link rel="icon" href="bilder/wappen.png" />
+  <style>
+    :root {
+      --bg: #fbfaf6;
+      --surface: #ffffff;
+      --text: #1d231f;
+      --muted: #5b655e;
+      --border: #e6e3da;
+      --green: #3f8f3a;
+      --green-dark: #2b6a28;
+      --green-soft: #e6f4d7;
+      --badge: #d3ec9e;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(30, 40, 30, 0.06);
+      --base: 17px;
+
+      --m-m0: #fde490; --m-m0-t: #6b5200;
+      --m-m1: #d3ec9e; --m-m1-t: #34561a;
+      --m-m2: #fcc9c9; --m-m2-t: #7a2626;
+      --m-ost: #fcc9c9; --m-ost-t: #7a2626;
+      --m-m3: #dcb2d8; --m-m3-t: #5e2a5a;
+      --m-m4: #fdd39b; --m-m4-t: #74420a;
+      --m-m5: #9fd9c3; --m-m5-t: #1e5946;
+      --m-m6: #fbe3a0; --m-m6-t: #6b5200;
+      --m-m7: #c6e6a8; --m-m7-t: #34561a;
+      --m-m8: #f9c7a8; --m-m8-t: #7a3a16;
+      --m-m9: #e4c29f; --m-m9-t: #5f3b16;
+      --m-m10: #c9cde8; --m-m10-t: #2e3a6b;
+      --m-m11: #b9dcd3; --m-m11-t: #1e5946;
+      --m-week: #a6e0ec; --m-week-t: #155260;
+    }
+    html.large { --base: 21px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { -webkit-tap-highlight-color: rgba(63,143,58,.15); }
+    body {
+      font-family: "Open Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: var(--base);
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--green-dark); }
+    button { font: inherit; cursor: pointer; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.1rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 6px; }
+
+    /* ---------- Topbar ---------- */
+    .topbar { border-bottom: 1px solid var(--border); background: var(--surface); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .55rem; padding-bottom: .55rem; }
+    .brand { display: flex; align-items: center; gap: .55rem; font-weight: 800; text-decoration: none; color: var(--text); letter-spacing: -.01em; }
+    .brand img { width: 30px; height: auto; }
+    .brand .live { color: var(--green); }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #e0412c; display: inline-block; margin-left: .2rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+    .topnav { display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; }
+    .topnav a { text-decoration: none; color: var(--muted); font-size: .85rem; font-weight: 600; padding: .3rem .6rem; border-radius: 999px; }
+    .topnav a:hover { background: var(--green-soft); color: var(--green-dark); }
+    .pill-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: .3rem .75rem; font-size: .85rem; font-weight: 700; color: var(--text); }
+    .pill-btn[aria-pressed="true"] { background: var(--green); color: #fff; border-color: var(--green); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 2.4rem 0 0; background: #fff; border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
+    .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 400; line-height: 1.08; letter-spacing: -.02em; }
+    .hero h1 strong { font-weight: 800; color: var(--green-dark); }
+    .hero .claim { font-size: 1.15rem; color: var(--muted); margin-top: .5rem; }
+    .hero-badges { display: flex; gap: .8rem; align-items: center; }
+    .hero-badges img { width: 110px; height: auto; }
+    .year { background: var(--badge); border-radius: 18px; padding: .5rem .9rem .6rem; text-align: center; }
+    .year b { display: block; font-size: 2.6rem; line-height: .95; font-weight: 800; letter-spacing: .12em; }
+    .year span { display: block; font-weight: 700; font-size: .9rem; margin-top: .35rem; }
+
+    .next { margin-top: 1.6rem; scroll-margin-top: 80px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem 1.2rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .next-label { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--green); }
+    .next-title { font-weight: 800; font-size: 1.15rem; }
+    .next-meta { color: var(--muted); font-size: .92rem; }
+    .next-count { margin-left: auto; background: var(--green-soft); color: var(--green-dark); font-weight: 800; border-radius: 12px; padding: .45rem .8rem; font-size: .95rem; white-space: nowrap; }
+
+    .village { display: block; width: 100%; height: auto; margin-top: 1.4rem; }
+    .info-wappen { background: #fff; border-radius: 18px; padding: .8rem; }
+
+    /* ---------- Controls ---------- */
+    .controls { position: sticky; top: 0; z-index: 10; background: rgba(251,250,246,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: .7rem 0; }
+    .controls .wrap { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+    .chips { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+    .search-toggle { display: none; }
+    .chip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: .32rem .8rem; font-size: .86rem; font-weight: 600; color: var(--text); }
+    .chip[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+    .search { margin-left: auto; display: flex; align-items: center; gap: .5rem; }
+    .search input[type="search"] { border: 1px solid var(--border); border-radius: 999px; padding: .38rem .9rem; font: inherit; font-size: .9rem; width: 200px; background: #fff; }
+    .search label { font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: .3rem; white-space: nowrap; }
+
+    /* ---------- Sections ---------- */
+    section.block { padding: 2.2rem 0 .5rem; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .section-head h2 { font-size: 1.85rem; font-weight: 800; letter-spacing: -.01em; }
+    .section-head p { color: var(--muted); font-size: .95rem; }
+    .btn { display: inline-flex; align-items: center; gap: .45rem; border: none; border-radius: 12px; padding: .6rem 1rem; font-weight: 700; font-size: .92rem; background: var(--green); color: #fff; text-decoration: none; }
+    .btn:hover { background: var(--green-dark); }
+    .btn.ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn.ghost:hover { background: var(--green-soft); }
+
+    .months { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; align-items: start; }
+    .month { min-width: 0; }
+    .month-head { background: var(--mc); color: var(--mt); border-radius: 10px; padding: .4rem .9rem; font-size: 1.3rem; font-weight: 500; margin-bottom: .6rem; }
+    .event { scroll-margin-top: 80px; display: grid; grid-template-columns: 52px 1fr; gap: .8rem; padding: .65rem .4rem; border-radius: 12px; transition: background .15s; }
+    .event:hover { background: var(--surface); box-shadow: var(--shadow); }
+    .event.past { opacity: .45; }
+    .date-tile { background: var(--mc); color: var(--mt); border-radius: 8px; text-align: center; padding: .3rem 0; font-weight: 800; font-size: .82rem; line-height: 1.2; align-self: start; }
+    .date-tile b { display: block; font-size: 1.05rem; color: var(--text); }
+    .ev-title { font-weight: 800; font-size: 1rem; }
+    .ev-title span { font-weight: 400; }
+    .ev-desc { font-size: .9rem; color: var(--muted); }
+    .ev-meta { display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .86rem; color: var(--muted); margin-top: .15rem; }
+    .ev-meta span { display: inline-flex; align-items: center; gap: .25rem; }
+    .ev-meta svg { width: 14px; height: 14px; flex: none; }
+    .tbd { font-style: italic; }
+    .ev-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; align-items: center; }
+    .tag { font-size: .72rem; font-weight: 700; border-radius: 999px; padding: .1rem .55rem; background: #f0eee7; color: var(--muted); }
+    .mini { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: .12rem .6rem; font-size: .74rem; font-weight: 700; color: var(--text); }
+    .mini:hover { background: var(--green-soft); border-color: var(--green); }
+    .empty { text-align: center; color: var(--muted); padding: 2rem; background: var(--surface); border-radius: var(--radius); border: 1px dashed var(--border); }
+
+    /* ---------- Weekly ---------- */
+    .weekly { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .weekly-head { background: var(--m-week); color: var(--m-week-t); padding: .55rem 1.2rem; font-size: 1.35rem; }
+    .day-row { display: grid; grid-template-columns: 150px 1fr; gap: 1rem; padding: 1rem 1.2rem; border-top: 1px solid var(--border); }
+    .day-row:first-of-type { border-top: none; }
+    .day-name { font-weight: 800; }
+    .day-row.today { background: #f2fbfd; }
+    .day-row.today .day-name::after { content: "heute"; margin-left: .45rem; font-size: .7rem; background: var(--m-week); color: var(--m-week-t); border-radius: 999px; padding: .05rem .45rem; vertical-align: middle; }
+    .w-item + .w-item { margin-top: .7rem; }
+    .w-item.has-pitch { cursor: pointer; border-radius: 12px; padding: .45rem .6rem; margin-left: -.6rem; margin-right: -.6rem; transition: background .2s; }
+    .w-item.has-pitch + .w-item { margin-top: .25rem; }
+    .w-item.has-pitch:hover, .w-item.open { background: #e9f8fb; }
+    .w-hint { margin-left: .6rem; font-size: .72rem; font-weight: 700; color: var(--m-week-t); background: var(--m-week); border-radius: 999px; padding: .08rem .55rem; vertical-align: middle; opacity: .75; white-space: nowrap; }
+    .w-hint::after { content: " ›"; }
+    .w-item:hover .w-hint, .w-item.open .w-hint { opacity: 1; }
+    .w-pitch { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .w-pitch > div { overflow: hidden; padding: 0 3px 4px; margin: 0 -3px; }
+    .w-pitch p { margin-top: .55rem; padding: .7rem .9rem; background: #fff; border-left: 4px solid var(--m-week); border-radius: 10px; font-size: .95rem; color: #24413f; box-shadow: var(--shadow); }
+    .w-item.open .w-pitch, .event.open .w-pitch { grid-template-rows: 1fr; }
+    .event.has-pitch { cursor: pointer; }
+    .event.open { background: var(--surface); box-shadow: var(--shadow); }
+    .event .w-hint { margin-left: .1rem; background: var(--mc); color: var(--mt); }
+    .event .w-pitch p { border-left-color: var(--mc); color: var(--text); background: #fff; }
+    .event.open .w-pitch p, .event:hover .w-pitch p { box-shadow: none; background: var(--bg); }
+    @media (hover: hover) and (pointer: fine) { .w-item.has-pitch:hover .w-pitch, .event.has-pitch:hover .w-pitch { grid-template-rows: 1fr; } }
+
+    /* ---------- Contacts ---------- */
+    .contacts { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    .contact { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.2rem; box-shadow: var(--shadow); }
+    .contact .org { font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--green); }
+    .contact h3 { font-size: 1.1rem; margin: .15rem 0 .1rem; }
+    .contact .role { color: var(--muted); font-size: .9rem; }
+    .contact .links { display: flex; flex-direction: column; gap: .2rem; margin-top: .6rem; font-size: .92rem; }
+    .contact .links a { text-decoration: none; font-weight: 600; word-break: break-all; }
+    .contact .links a:hover { text-decoration: underline; }
+
+    /* ---------- Info ---------- */
+    .kicker { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: .5rem; }
+    .welcome { background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--green); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem 1.6rem; display: grid; grid-template-columns: 1fr auto; gap: 1.2rem 2rem; align-items: center; }
+    .welcome h2 { font-size: 1.4rem; margin-bottom: .45rem; }
+    .welcome p { color: #3c4a41; }
+    .welcome p + p { margin-top: .5rem; }
+    footer p + p { margin-top: .4rem; }
+    .disclaimer { max-width: 640px; margin: 0 auto; }
+    .info { background: var(--green-soft); border-radius: 28px; padding: 1.8rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; margin: 2.5rem 0 1rem; }
+    .info h2 { font-size: 1.4rem; margin-bottom: .4rem; }
+    .info p { color: #33443a; }
+    .info .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+
+    footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .85rem; text-align: center; }
+
+    .toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translate(-50%, 250%); visibility: hidden; background: var(--text); color: #fff; padding: .6rem 1.1rem; border-radius: 12px; font-size: .9rem; font-weight: 600; transition: transform .25s; z-index: 50; }
+    .toast.show { transform: translate(-50%, 0); visibility: visible; }
+
+    @media (max-width: 720px) {
+      :root { --base: 16px; }
+      html.large { --base: 19px; }
+      .wrap { padding: 0 1rem; }
+      .topnav a { display: none; }
+      .brand img { width: 26px; }
+      .pill-btn { padding: .45rem .8rem; }
+
+      .hero { padding-top: 1.2rem; }
+      .hero-grid { grid-template-columns: 1fr auto; gap: .9rem; align-items: start; }
+      .hero-badges { flex-direction: column; gap: .5rem; align-items: center; }
+      .hero-badges img { width: 62px; }
+      .year { padding: .35rem .55rem .4rem; border-radius: 12px; }
+      .year b { font-size: 1.25rem; letter-spacing: .1em; }
+      .year span { font-size: .66rem; margin-top: .2rem; }
+      .hero h1 { font-size: clamp(1.6rem, 7.6vw, 2.4rem); }
+      .hero .claim { font-size: 1.02rem; }
+
+      .next { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; padding: .85rem 1rem; margin-top: 1.2rem; }
+      .next-title { font-size: 1.05rem; }
+      .next-meta { font-size: .86rem; }
+      .next-count { margin-left: 0; align-self: start; font-size: .8rem; padding: .3rem .6rem; border-radius: 999px; }
+
+      .village { width: calc(100% + 2rem); max-width: none; margin: 1rem -1rem 0; }
+
+      .controls { padding: .55rem 0; }
+      .controls .wrap { padding: 0; gap: 0; }
+      .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 0 1rem; width: 100%;
+               -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+      .chips::-webkit-scrollbar { display: none; }
+      .chip { flex: none; padding: .45rem .9rem; font-size: .9rem; }
+      .search-toggle { display: inline-flex; }
+      .search { display: none; width: calc(100% - 2rem); margin: .55rem 1rem 0; gap: .6rem; }
+      .controls.search-open .search { display: flex; }
+      .search input[type="search"] { flex: 1; width: auto; min-width: 0; font-size: 16px; padding: .5rem .9rem; }
+      .search label { font-size: .82rem; }
+
+      section.block { padding-top: 1.8rem; }
+      .section-head { margin-bottom: .9rem; }
+      .section-head h2 { font-size: 1.55rem; }
+      .section-head .btn { width: 100%; justify-content: center; padding: .8rem 1rem; }
+      .months { grid-template-columns: 1fr; gap: 1rem; }
+      .event { padding: .7rem .2rem; grid-template-columns: 48px 1fr; }
+      .event:hover { background: none; box-shadow: none; }
+      .mini { padding: .4rem .85rem; font-size: .8rem; }
+      .tag { padding: .2rem .6rem; }
+
+      .weekly-head { font-size: 1.15rem; padding: .55rem 1rem; }
+      .day-row { grid-template-columns: 1fr; gap: .4rem; padding: .9rem 1rem; }
+      .w-item.has-pitch { margin-left: -.5rem; margin-right: -.5rem; padding: .5rem; }
+      .w-hint { display: table; margin: .3rem 0 .1rem; }
+      .w-pitch p { font-size: .92rem; }
+
+      .contacts { grid-template-columns: 1fr; gap: .8rem; }
+      .contact .links a { padding: .25rem 0; }
+
+      .kicker { font-size: .72rem; }
+      .welcome { grid-template-columns: 1fr; padding: 1.2rem 1.1rem; }
+      .welcome h2 { font-size: 1.2rem; }
+      .welcome .btn { justify-content: center; padding: .8rem 1rem; }
+      .info { grid-template-columns: 1fr; padding: 1.4rem 1.2rem; border-radius: 22px; margin-top: 2rem; }
+      .info-wappen { display: none; }
+      .info .actions { flex-direction: column; }
+      .info .actions .btn { justify-content: center; padding: .8rem 1rem; }
+      .toast { bottom: calc(1rem + env(safe-area-inset-bottom)); max-width: calc(100% - 2rem); text-align: center; }
+      footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+    }
+
+    @media print {
+      :root { --base: 12px; }
+      .topbar, .controls, .village, .mini, .w-hint, .w-pitch, .info .actions, .next, .toast, .section-head .btn { display: none !important; }
+      body { background: #fff; }
+      .hero { padding-top: 0; }
+      .event.past { opacity: 1; }
+      section.block { padding-top: 1rem; }
+      .contact, .weekly, .event:hover { box-shadow: none; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top" id="top">
+        <img src="bilder/wappen.png" alt="" />
+        <span>Redderse <span class="live">Live</span><span class="live-dot" aria-hidden="true"></span></span>
+      </a>
+      <nav class="topnav" aria-label="Seitenbereiche">
+        <a href="#termine">Termine</a>
+        <a href="#woechentlich">Wöchentlich</a>
+        <a href="#neu">Neu hier?</a>
+        <a href="#kontakte">Ansprechpartner</a>
+        <button class="pill-btn" id="largeBtn" type="button" aria-pressed="false">A+ Große Schrift</button>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">Ortschaft Redderse · Stadt Gehrden</p>
+          <h1>Veranstaltungen<br />in <strong>Redderse</strong></h1>
+          <p class="claim">Das ist los in unserem Dorf</p>
+        </div>
+        <div class="hero-badges">
+          <img src="bilder/wappen.png" alt="Wappen von Redderse" />
+          <div class="year" id="yearBadge" aria-label="2027, 1. Halbjahr"><b>20<br />27</b><span>1. Halbjahr</span></div>
+        </div>
+      </div>
+
+      <div class="next" id="nextBox" aria-live="polite"></div>
+
+      <img class="village" src="bilder/dorf.png" width="2172" height="471" alt="Zeichnung von Redderse: Dorfgemeinschaftshaus, Kapelle, Bolzplatz und Feuerwehrhaus mit Bäumen, Radfahrer und Traktor" />
+    </div>
+  </header>
+
+  <div class="controls" role="search">
+    <div class="wrap" id="filters">
+      <span class="sr-only">Termine filtern</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="block" id="termine" aria-labelledby="termineH">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="termineH">Veranstaltungen</h2>
+            <p><span id="rangeLabel">Januar bis Juni 2027</span> · <span id="countLabel"></span><span id="standLabel"></span></p>
+          </div>
+          <button class="btn" type="button" id="icsAllBtn">📅 Alle Termine in meinen Kalender</button>
+        </div>
+        <div class="months" id="months" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="block" id="woechentlich" aria-labelledby="weeklyH">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="weeklyH">Wöchentliche Termine</h2>
+            <p>Regelmäßige Angebote – einfach vorbeikommen und mitmachen.</p>
+          </div>
+        </div>
+        <div class="weekly" id="weekly"></div>
+      </div>
+    </section>
+
+    <section class="block" id="neu" aria-labelledby="neuH">
+      <div class="wrap">
+        <div class="welcome">
+          <div>
+            <h2 id="neuH">Neu in Redderse oder noch nicht im Verein?</h2>
+            <p>Kein Problem! Unsere Dorfveranstaltungen richten sich an alle Einwohnerinnen und Einwohner – ganz ohne Vereinsmitgliedschaft. Einfach vorbeikommen, mitmachen und Nachbarn kennenlernen.</p>
+            <p>Ihr habt Fragen oder wollt euch einbringen? Die <a href="#kontakte">Ansprechpartner der Vereine und des Ortsrats</a> helfen gern weiter.</p>
+          </div>
+          <a class="btn" href="#termine">Zu den Terminen</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="kontakte" aria-labelledby="contactsH">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="contactsH">Eure Ansprechpartner</h2>
+            <p>Vereine und Institutionen in Redderse</p>
+          </div>
+        </div>
+        <div class="contacts" id="contacts"></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <aside class="info">
+        <div>
+          <h2>Immer aktuell informiert</h2>
+          <p>Alle Termine und viele weitere Infos findet ihr auf <a href="https://www.redderse-online.de" target="_blank" rel="noopener" style="white-space:nowrap"><strong>www.redderse-online.de</strong></a>. Änderungen und zusätzliche Termine gibt es online.</p>
+          <div class="actions">
+            <button class="btn" type="button" id="icsAllBtn2">📅 Kalenderdatei laden</button>
+            <button class="btn ghost" type="button" id="shareBtn">🔗 Seite teilen</button>
+            <button class="btn ghost" type="button" onclick="window.print()">🖨️ Drucken</button>
+          </div>
+        </div>
+        <img class="info-wappen" src="bilder/wappen.png" alt="" width="112" />
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="disclaimer">Diese Terminübersicht dient ausschließlich der Bürgerinformation und ersetzt keine offizielle Einladung der Vereine oder des Ortsrates.</p>
+      <p>Redderse Live · Ortsrat Redderse &amp; Dorfgemeinschaft Redderse · Ortschaft Redderse, Stadt Gehrden · Angaben ohne Gewähr</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       DATEN – Kategorien und Ansprechpartner
+       time: "HH:MM" oder null (Uhrzeit folgt / „bei Einbruch der Dunkelheit")
+       place: null = Ort folgt
+       ===================================================================== */
+    const GROUPS = {
+      kapelle:   "Kapelle",
+      feuerwehr: "Feuerwehr",
+      vereine:   "Vereine",
+      ortsrat:   "Ortsrat",
+      dorf:      "Dorfleben"
+    };
+
+    // Termine & Wochentermine kommen aus daten/termine.json
+    // (automatisch aus dem Google Kalender erzeugt, siehe ANLEITUNG.md)
+    let EVENTS = [];
+    let WEEKLY = [];
+    let STAND = null;
+
+    const CONTACTS = [
+      { name: "Lutz Genzky", role: "Ortsbürgermeister", org: "Wählergemeinschaft Redderse", email: "lutz.genzky@t-online.de" },
+      { name: "Ernst-August Hohmann", role: "1. Vorsitzender", org: "Liederkranz" },
+      { name: "Rüdiger Korsmeyer", role: "Ortsbrandmeister", org: "Freiwillige Feuerwehr", phone: "05108 3818", email: "hannopost@gmx.de" },
+      { name: "Gesa Rosentreter", role: "1. Vorsitzende", org: "DRK-Ortsverband", phone: "05108 1547", email: "legeto@web.de" },
+      { name: "Simone Weigand", role: "1. Vorsitzende", org: "SSG (Spiel- und Sportgemeinschaft)", phone: "0173 2330136", email: "simoneweigand71@web.de" },
+      { name: "Martina Winterberg", role: "1. Vorsitzende", org: "Kapellenvorstand", phone: "05108 3262", email: "tine-winterberg@t-online.de" },
+      { name: null, role: "Jugendsprecherin", org: "Freiwillige Feuerwehr" }
+    ];
+
+    const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+
+    /* ===================================================================== */
+    const $ = (s) => document.querySelector(s);
+    const WD_SHORT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+    const WD_LONG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+    const ICON_TIME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+    const ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    // Ostersonntag (Gauß/Meeus)
+    function easterSunday(y) {
+      const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+      const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+      return new Date(y, month - 1, day);
+    }
+
+    function prepareEvents(list) {
+      return list
+        .map((e) => ({ ...e, d: new Date(e.date + "T" + (e.time || "00:00") + ":00") }))
+        .sort((a, b) => a.d - b.d)
+        .map((e, i) => {
+          e.id = "ev" + i;
+          const y = e.d.getFullYear(), es = easterSunday(y);
+          const thu = new Date(y, es.getMonth(), es.getDate() - 3), mon = new Date(y, es.getMonth(), es.getDate() + 1, 23, 59);
+          const day = new Date(e.d.getFullYear(), e.d.getMonth(), e.d.getDate());
+          if (day >= thu && day <= mon) {
+            e.section = y + "-ostern"; e.sectionLabel = "Osterwochenende"; e.color = "ost"; e.sectionSort = +thu;
+          } else {
+            const m = e.d.getMonth();
+            e.section = y + "-" + m; e.sectionLabel = MONTHS[m]; e.color = "m" + m; e.sectionSort = +new Date(y, m, 1);
+          }
+          return e;
+        });
+    }
+
+    const state = { group: "alle", q: "", hidePast: false };
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const isPast = (e) => new Date(e.date + "T23:59:59") < now;
+
+    function fmtDateLong(e) {
+      return e.d.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
+    }
+    function timeHtml(e) {
+      if (e.time) return `${ICON_TIME} ${esc(e.time)} Uhr`;
+      return `${ICON_TIME} <span class="tbd">${esc(e.timeText || "Uhrzeit folgt")}</span>`;
+    }
+    function placeHtml(place) {
+      return place ? `${ICON_PIN} ${esc(place)}` : `${ICON_PIN} <span class="tbd">Ort folgt</span>`;
+    }
+
+    /* ---------- Filter ---------- */
+    function renderFilters() {
+      const chips = [["alle", "Alle"], ...Object.entries(GROUPS)];
+      $("#filters").innerHTML =
+        `<div class="chips"><button class="chip search-toggle" type="button" id="searchToggle" aria-expanded="false" aria-label="Suche öffnen">🔍</button>` +
+        chips.map(([k, l]) => `<button class="chip" type="button" data-g="${k}" aria-pressed="${state.group === k}">${esc(l)}</button>`).join("") +
+        `</div>` +
+        `<div class="search">
+           <input type="search" id="q" placeholder="Suchen …" aria-label="Termine durchsuchen" value="${esc(state.q)}" />
+           <label><input type="checkbox" id="hidePast" ${state.hidePast ? "checked" : ""} /> Vergangene ausblenden</label>
+         </div>`;
+      $("#filters").querySelectorAll(".chip[data-g]").forEach((b) =>
+        b.addEventListener("click", () => {
+          state.group = b.dataset.g;
+          $("#filters").querySelectorAll(".chip[data-g]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+          renderEvents(); renderWeekly();
+        })
+      );
+      $("#searchToggle").addEventListener("click", (ev) => {
+        const open = document.querySelector(".controls").classList.toggle("search-open");
+        ev.currentTarget.setAttribute("aria-expanded", open);
+        ev.currentTarget.setAttribute("aria-pressed", open);
+        if (open) $("#q").focus();
+      });
+      $("#q").addEventListener("input", (ev) => { state.q = ev.target.value.trim().toLowerCase(); renderEvents(); renderWeekly(); });
+      $("#hidePast").addEventListener("change", (ev) => { state.hidePast = ev.target.checked; renderEvents(); });
+    }
+
+    function matches(item) {
+      if (state.group !== "alle" && item.group !== state.group) return false;
+      if (state.q) {
+        const hay = [item.title, item.desc, item.place, GROUPS[item.group]].join(" ").toLowerCase();
+        if (!hay.includes(state.q)) return false;
+      }
+      return true;
+    }
+
+    /* ---------- Termine ---------- */
+    function renderEvents() {
+      const list = EVENTS.filter(matches).filter((e) => !(state.hidePast && isPast(e)));
+      $("#countLabel").textContent = list.length === 1 ? "1 Termin" : `${list.length} Termine`;
+      if (!list.length) {
+        $("#months").innerHTML = `<div class="empty">Keine passenden Termine gefunden.</div>`;
+        return;
+      }
+      const years = new Set(list.map((e) => e.d.getFullYear()));
+      const sections = [];
+      list.forEach((e) => {
+        let sec = sections.find((x) => x.key === e.section);
+        if (!sec) sections.push(sec = { key: e.section, label: e.sectionLabel, c: e.color, sort: e.sectionSort, year: e.d.getFullYear(), evs: [] });
+        sec.evs.push(e);
+      });
+      sections.sort((a, b) => a.sort - b.sort);
+      $("#months").innerHTML = sections.map((s) => {
+        const evs = s.evs;
+        const label = s.label + (years.size > 1 ? " " + s.year : "");
+        return `<div class="month" style="--mc:var(--m-${s.c});--mt:var(--m-${s.c}-t)">
+          <h3 class="month-head">${esc(label)}</h3>
+          ${evs.map((e) => `
+            <article class="event${isPast(e) ? " past" : ""}${e.pitch ? " has-pitch" : ""}" id="${e.id}"${e.pitch ? ` tabindex="0" aria-expanded="false"` : ""}>
+              <div class="date-tile" aria-hidden="true">${WD_SHORT[e.d.getDay()]}<b>${String(e.d.getDate()).padStart(2, "0")}.</b></div>
+              <div>
+                <div class="ev-title">${esc(e.title)}${e.desc && e.desc.length < 30 ? ` <span>${e.desc.startsWith("mit") ? "" : "– "}${esc(e.desc)}</span>` : ""}</div>
+                <span class="sr-only">${esc(fmtDateLong(e))}</span>
+                ${e.desc && e.desc.length >= 30 ? `<div class="ev-desc">${esc(e.desc)}</div>` : ""}
+                <div class="ev-meta"><span>${timeHtml(e)}</span><span>${placeHtml(e.place)}</span></div>
+                <div class="ev-tags">
+                  <span class="tag">${esc(GROUPS[e.group])}</span>
+                  ${isPast(e) ? "" : `<button class="mini" type="button" data-ics="${e.id}" aria-label="${esc(e.title)} in den Kalender">+ Kalender</button>
+                  <button class="mini" type="button" data-share="${e.id}" aria-label="${esc(e.title)} teilen">Teilen</button>`}
+                  ${e.pitch ? `<span class="w-hint" aria-hidden="true">Warum mitmachen?</span>` : ""}
+                </div>
+                ${e.pitch ? `<div class="w-pitch"><div><p>${esc(e.pitch)}</p></div></div>` : ""}
+              </div>
+            </article>`).join("")}
+        </div>`;
+      }).join("");
+    }
+
+    $("#months").addEventListener("click", (ev) => {
+      if (!ev.target.closest("button, a")) {
+        const item = ev.target.closest(".event.has-pitch");
+        if (item) togglePitch(item);
+      }
+      const ics = ev.target.closest("[data-ics]");
+      const sh = ev.target.closest("[data-share]");
+      if (ics) {
+        const e = EVENTS.find((x) => x.id === ics.dataset.ics);
+        downloadIcs([e], slug(e.title) + ".ics");
+      }
+      if (sh) {
+        const e = EVENTS.find((x) => x.id === sh.dataset.share);
+        const text = `${e.title}${e.desc ? " – " + e.desc : ""}\n${fmtDateLong(e)} 2027, ${e.time ? e.time + " Uhr" : (e.timeText || "Uhrzeit folgt")}\n${e.place ? "📍 " + e.place + ", Redderse" : ""}`;
+        share(e.title, text, location.href.split("#")[0] + "#" + e.id);
+      }
+    });
+
+    /* ---------- Nächster Termin ---------- */
+    function renderNext() {
+      const upcoming = EVENTS.filter((e) => !isPast(e)).sort((a, b) => a.d - b.d);
+      const box = $("#nextBox");
+      if (!upcoming.length) {
+        box.innerHTML = `<div><div class="next-label">Redderse Live</div><div class="next-title">Gerade stehen keine Termine an – neue Termine folgen bald.</div></div>`;
+        return;
+      }
+      const e = upcoming[0];
+      const eDay = new Date(e.d.getFullYear(), e.d.getMonth(), e.d.getDate());
+      const days = Math.round((eDay - todayStart) / 86400000);
+      const when = days === 0 ? "Heute!" : days === 1 ? "Morgen" : `in ${days} Tagen`;
+      box.innerHTML = `
+        <div>
+          <div class="next-label">Als Nächstes</div>
+          <div class="next-title"><a href="#${e.id}" style="color:inherit;text-decoration:none">${esc(e.title)}</a></div>
+          <div class="next-meta">${esc(fmtDateLong(e))} · ${e.time ? esc(e.time) + " Uhr" : esc(e.timeText || "Uhrzeit folgt")} · ${esc(e.place || "Ort folgt")}</div>
+        </div>
+        <div class="next-count">${when}</div>`;
+    }
+
+    /* ---------- Wöchentlich ---------- */
+    function renderWeekly() {
+      const todayWd = now.getDay();
+      const items = WEEKLY.filter(matches);
+      const days = [1, 2, 3, 4, 5, 6, 0].filter((d) => items.some((w) => w.weekday === d));
+      $("#weekly").innerHTML = `<div class="weekly-head">Jede Woche in Redderse</div>` + (days.length
+        ? days.map((d) => `
+          <div class="day-row${d === todayWd ? " today" : ""}">
+            <div class="day-name">${WD_LONG[d]}s</div>
+            <div>${items.filter((w) => w.weekday === d).map((w) => `
+              <div class="w-item${w.pitch ? " has-pitch" : ""}"${w.pitch ? ` tabindex="0" role="button" aria-expanded="false"` : ""}>
+                <div class="ev-title">${esc(w.title)}${w.pitch ? `<span class="w-hint" aria-hidden="true">Warum mitmachen?</span>` : ""}</div>
+                <div class="ev-meta">
+                  <span>${w.from ? `${ICON_TIME} ${w.from} bis ${w.to} Uhr` : `${ICON_TIME} <span class="tbd">Uhrzeit folgt</span>`}${w.note ? ` (${esc(w.note)})` : ""}</span>
+                  <span>${placeHtml(w.place)}</span>
+                </div>
+                ${w.pitch ? `<div class="w-pitch"><div><p>${esc(w.pitch)}</p></div></div>` : ""}
+              </div>`).join("")}
+            </div>
+          </div>`).join("")
+        : `<div class="day-row"><div></div><div class="ev-desc">Keine passenden wöchentlichen Termine.</div></div>`);
+    }
+
+    function togglePitch(item) {
+      const open = !item.classList.contains("open");
+      document.querySelectorAll(".w-item.open, .event.open").forEach((x) => { x.classList.remove("open"); x.setAttribute("aria-expanded", "false"); });
+      if (open) { item.classList.add("open"); item.setAttribute("aria-expanded", "true"); }
+    }
+    $("#weekly").addEventListener("click", (ev) => {
+      const item = ev.target.closest(".w-item.has-pitch");
+      if (item) togglePitch(item);
+    });
+    $("#months").addEventListener("keydown", (ev) => {
+      const item = ev.target === ev.target.closest(".event.has-pitch") ? ev.target : null;
+      if (item && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); togglePitch(item); }
+    });
+    $("#weekly").addEventListener("keydown", (ev) => {
+      const item = ev.target.closest(".w-item.has-pitch");
+      if (item && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); togglePitch(item); }
+    });
+
+    /* ---------- Kontakte ---------- */
+    function renderContacts() {
+      $("#contacts").innerHTML = CONTACTS.map((c) => `
+        <div class="contact">
+          <div class="org">${esc(c.org)}</div>
+          <h3>${c.name ? esc(c.name) : '<span class="tbd">Name folgt</span>'}</h3>
+          <div class="role">${esc(c.role)}</div>
+          <div class="links">
+            ${c.phone ? `<a href="tel:${c.phone.replace(/\s/g, "")}">📞 ${esc(c.phone)}</a>` : ""}
+            ${c.email ? `<a href="mailto:${esc(c.email)}">✉️ ${esc(c.email)}</a>` : ""}
+            ${!c.phone && !c.email ? `<span class="ev-desc tbd">Kontakt folgt</span>` : ""}
+          </div>
+        </div>`).join("");
+    }
+
+    /* ---------- Kalender-Export (.ics) ---------- */
+    const pad = (n) => String(n).padStart(2, "0");
+    const icsDate = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    const icsDay = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+    const icsEsc = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+    const slug = (s) => s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+    function vevent(e) {
+      const stamp = icsDate(new Date()).replace(/T/, "T");
+      const lines = ["BEGIN:VEVENT", `UID:${e.date}-${slug(e.title)}@redderse-live`, `DTSTAMP:${stamp}`];
+      if (e.time) {
+        const end = e.end ? new Date(e.date + "T" + e.end + ":00") : new Date(e.d.getTime() + 120 * 60000);
+        if (end <= e.d) end.setDate(end.getDate() + 1);
+        lines.push(`DTSTART;TZID=Europe/Berlin:${icsDate(e.d)}`, `DTEND;TZID=Europe/Berlin:${icsDate(end)}`);
+      } else {
+        const next = new Date(e.d); next.setDate(next.getDate() + 1);
+        lines.push(`DTSTART;VALUE=DATE:${icsDay(e.d)}`, `DTEND;VALUE=DATE:${icsDay(next)}`);
+      }
+      lines.push(
+        `SUMMARY:${icsEsc(e.title)}`,
+        `LOCATION:${icsEsc((e.place ? e.place + ", " : "") + "Redderse")}`,
+        `DESCRIPTION:${icsEsc([e.desc, e.timeText, "Veranstalter: " + GROUPS[e.group], "Aktuelle Infos: www.redderse-online.de"].filter(Boolean).join("\n"))}`,
+        "END:VEVENT"
+      );
+      return lines.join("\r\n");
+    }
+
+    function downloadIcs(events, filename) {
+      const ics = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Redderse Live//Veranstaltungen 2027//DE", "CALSCALE:GREGORIAN",
+        "X-WR-CALNAME:Redderse Live", "X-WR-TIMEZONE:Europe/Berlin",
+        "BEGIN:VTIMEZONE", "TZID:Europe/Berlin",
+        "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT",
+        "BEGIN:STANDARD", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD",
+        "END:VTIMEZONE",
+        ...events.map(vevent),
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+      const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(events.length === 1 ? "Termin als Kalenderdatei geladen" : `${events.length} Termine als Kalenderdatei geladen`);
+    }
+
+    function downloadAll() {
+      const list = EVENTS.filter((e) => !isPast(e));
+      downloadIcs(list.length ? list : EVENTS, "redderse-termine-2027.ics");
+    }
+    $("#icsAllBtn").addEventListener("click", downloadAll);
+    $("#icsAllBtn2").addEventListener("click", downloadAll);
+
+    /* ---------- Teilen, Toast, Schrift ---------- */
+    async function share(title, text, url) {
+      if (navigator.share) {
+        try { await navigator.share({ title, text, url }); return; } catch (_) { return; }
+      }
+      try { await navigator.clipboard.writeText(text + "\n" + url); toast("In die Zwischenablage kopiert"); }
+      catch (_) { toast("Teilen nicht möglich"); }
+    }
+    $("#shareBtn").addEventListener("click", () => share("Redderse Live", "Das ist los in Redderse – alle Veranstaltungen 2027:", location.href.split("#")[0]));
+
+    let toastTimer;
+    function toast(msg) {
+      const t = $("#toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    const largeBtn = $("#largeBtn");
+    function setLarge(on) {
+      document.documentElement.classList.toggle("large", on);
+      largeBtn.setAttribute("aria-pressed", on);
+      try { localStorage.setItem("rl-large", on ? "1" : "0"); } catch (_) {}
+    }
+    largeBtn.addEventListener("click", () => setLarge(!document.documentElement.classList.contains("large")));
+    try { if (localStorage.getItem("rl-large") === "1") setLarge(true); } catch (_) {}
+
+    /* ---------- Kopfbereich (Jahr, Zeitraum, Stand) ---------- */
+    function renderMeta() {
+      const upcoming = EVENTS.filter((e) => !isPast(e));
+      const ref = (upcoming[0] || EVENTS[EVENTS.length - 1]);
+      if (ref) {
+        const y = ref.d.getFullYear();
+        const sameYear = upcoming.filter((e) => e.d.getFullYear() === y);
+        const half = sameYear.length && sameYear.every((e) => e.d.getMonth() < 6) ? "1. Halbjahr"
+                   : sameYear.length && sameYear.every((e) => e.d.getMonth() >= 6) ? "2. Halbjahr" : "Termine";
+        const ys = String(y);
+        $("#yearBadge").innerHTML = `<b>${ys.slice(0, 2)}<br />${ys.slice(2)}</b><span>${half}</span>`;
+        $("#yearBadge").setAttribute("aria-label", `${y}, ${half}`);
+      }
+      if (EVENTS.length) {
+        const first = EVENTS[0].d, last = EVENTS[EVENTS.length - 1].d;
+        const a = MONTHS[first.getMonth()] + (first.getFullYear() !== last.getFullYear() ? " " + first.getFullYear() : "");
+        const b = MONTHS[last.getMonth()] + " " + last.getFullYear();
+        $("#rangeLabel").textContent = a === MONTHS[last.getMonth()] ? b : `${a} bis ${b}`;
+      }
+      if (STAND) {
+        const d = new Date(STAND);
+        $("#standLabel").textContent = " · Stand: " + d.toLocaleDateString("de-DE") + ", " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
+      }
+    }
+
+    /* ---------- Start ---------- */
+    async function start() {
+      renderFilters();
+      renderContacts();
+      try {
+        const res = await fetch("daten/termine.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        EVENTS = prepareEvents(data.termine || []);
+        WEEKLY = data.woechentlich || [];
+        STAND = data.stand || null;
+      } catch (err) {
+        $("#months").innerHTML = `<div class="empty">Die Termine konnten gerade nicht geladen werden. Bitte später noch einmal versuchen.</div>`;
+        $("#nextBox").innerHTML = `<div><div class="next-label">Redderse Live</div><div class="next-title">Termine werden geladen …</div></div>`;
+        return;
+      }
+      renderMeta();
+      renderNext();
+      renderEvents();
+      renderWeekly();
+    }
+    start();
+  </script>
+</body>
+</html>

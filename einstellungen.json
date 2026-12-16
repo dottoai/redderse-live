@@ -1,0 +1,10 @@
+{
+  "kalender": [
+    {
+      "url": "",
+      "kategorie": ""
+    }
+  ],
+  "tage_zurueck": 60,
+  "tage_voraus": 400
+}
