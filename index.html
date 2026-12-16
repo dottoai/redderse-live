@@ -154,7 +154,6 @@
     .w-item.open .w-pitch, .event.open .w-pitch { grid-template-rows: 1fr; }
     .event.has-pitch { cursor: pointer; }
     .event.open { background: var(--surface); box-shadow: var(--shadow); }
-    .event .w-hint { margin-left: .1rem; background: var(--mc); color: var(--mt); }
     .event .w-pitch p { border-left-color: var(--mc); color: var(--text); background: #fff; }
     .event.open .w-pitch p, .event:hover .w-pitch p { box-shadow: none; background: var(--bg); }
     @media (hover: hover) and (pointer: fine) { .w-item.has-pitch:hover .w-pitch, .event.has-pitch:hover .w-pitch { grid-template-rows: 1fr; } }
@@ -697,7 +696,6 @@
                   <span class="tag">${esc(GROUPS[e.group])}</span>
                   ${isPast(e) ? "" : `<button class="mini" type="button" data-ics="${e.id}" aria-label="${esc(e.title)} in den Kalender">+ Kalender</button>
                   <button class="mini" type="button" data-share="${e.id}" aria-label="${esc(e.title)} teilen">Teilen</button>`}
-                  ${e.pitch ? `<span class="w-hint" aria-hidden="true">Warum mitmachen?</span>` : ""}
                 </div>
                 ${e.pitch ? `<div class="w-pitch"><div><p>${esc(e.pitch)}</p></div></div>` : ""}
               </div>
