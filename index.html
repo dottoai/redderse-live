@@ -176,6 +176,39 @@
     .welcome p + p { margin-top: .5rem; }
     footer p + p { margin-top: .4rem; }
     .disclaimer { max-width: 640px; margin: 0 auto; }
+    /* ---------- Vereine & Orte ---------- */
+    .clubs { display: grid; grid-template-columns: minmax(240px, 330px) 1fr; gap: 1.4rem; align-items: start; }
+    .club-list { display: flex; flex-direction: column; gap: .5rem; }
+    .club-btn { text-align: left; background: var(--surface); border: 1px solid var(--border); border-left: 5px solid transparent; border-radius: 12px; padding: .8rem 1rem; color: var(--text); transition: border-color .15s, box-shadow .15s; }
+    .club-btn:hover { border-left-color: var(--badge); }
+    .club-btn[aria-selected="true"] { border-left-color: var(--green); box-shadow: var(--shadow); }
+    .club-btn b { display: block; font-size: 1rem; }
+    .club-btn span { display: block; font-size: .86rem; color: var(--muted); margin-top: .1rem; }
+    .club-panel { background: var(--surface); border: 1px solid var(--border); border-top: 6px solid var(--green); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem 1.6rem; position: sticky; top: 80px; }
+    .club-panel .kicker { margin-bottom: .2rem; }
+    .club-panel h3 { font-size: 1.5rem; margin-bottom: .7rem; }
+    .club-panel p { color: #33443a; }
+    .club-panel p + p { margin-top: .6rem; }
+    .facts { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1.4rem; margin: 1.1rem 0 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .95rem; }
+    .facts dt { color: var(--muted); }
+    .facts dd { font-weight: 700; }
+    .facts a { text-decoration: none; }
+    .club-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+    /* ---------- Gut zu wissen ---------- */
+    .service { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .service-col { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .service-col h3 { font-size: 1.1rem; padding: .6rem 1.1rem; background: var(--sc); color: var(--st); }
+    .service-item { padding: .8rem 1.1rem; border-top: 1px solid var(--border); }
+    .service-item:first-of-type { border-top: none; }
+    .service-item .lbl { font-weight: 700; }
+    .service-item .hint { font-size: .85rem; color: var(--muted); }
+    .service-item .val { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-top: .2rem; }
+    .service-item .val a { font-weight: 800; font-size: 1.08rem; color: var(--green-dark); text-decoration: none; word-break: break-word; }
+    .service-item .val a:hover { text-decoration: underline; }
+    .service-item .val a.big { font-size: 1.5rem; letter-spacing: .02em; }
+
+    /* ---------- Info ---------- */
     .info { background: var(--green-soft); border-radius: 28px; padding: 1.8rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; margin: 2.5rem 0 1rem; }
     .info h2 { font-size: 1.4rem; margin-bottom: .4rem; }
     .info p { color: #33443a; }
@@ -246,6 +279,14 @@
       .welcome { grid-template-columns: 1fr; padding: 1.2rem 1.1rem; }
       .welcome h2 { font-size: 1.2rem; }
       .welcome .btn { justify-content: center; padding: .8rem 1rem; }
+      .clubs { grid-template-columns: 1fr; gap: 0; }
+      .club-list { gap: .5rem; }
+      .club-panel { position: static; margin: -.2rem 0 .4rem; border-top-width: 4px; padding: 1.1rem 1.1rem; box-shadow: none; }
+      .club-panel h3 { font-size: 1.2rem; }
+      .facts { grid-template-columns: 1fr; gap: .1rem; }
+      .facts dd { margin-bottom: .45rem; }
+      .club-actions .btn { width: 100%; justify-content: center; padding: .8rem 1rem; }
+      .service { grid-template-columns: 1fr; }
       .info { grid-template-columns: 1fr; padding: 1.4rem 1.2rem; border-radius: 22px; margin-top: 2rem; }
       .info-wappen { display: none; }
       .info .actions { flex-direction: column; }
@@ -278,7 +319,8 @@
       <nav class="topnav" aria-label="Seitenbereiche">
         <a href="#termine">Termine</a>
         <a href="#woechentlich">Wöchentlich</a>
-        <a href="#neu">Neu hier?</a>
+        <a href="#vereine">Vereine &amp; Orte</a>
+        <a href="#service">Gut zu wissen</a>
         <a href="#kontakte">Ansprechpartner</a>
         <button class="pill-btn" id="largeBtn" type="button" aria-pressed="false">A+ Große Schrift</button>
       </nav>
@@ -337,15 +379,17 @@
       </div>
     </section>
 
-    <section class="block" id="neu" aria-labelledby="neuH">
+    <section class="block" id="vereine" aria-labelledby="vereineH">
       <div class="wrap">
-        <div class="welcome">
+        <div class="section-head">
           <div>
-            <h2 id="neuH">Neu in Redderse oder noch nicht im Verein?</h2>
-            <p>Kein Problem! Unsere Dorfveranstaltungen richten sich an alle Einwohnerinnen und Einwohner – ganz ohne Vereinsmitgliedschaft. Einfach vorbeikommen, mitmachen und Nachbarn kennenlernen.</p>
-            <p>Ihr habt Fragen oder wollt euch einbringen? Die <a href="#kontakte">Ansprechpartner der Vereine und des Ortsrats</a> helfen gern weiter.</p>
+            <h2 id="vereineH">Vereine &amp; Orte</h2>
+            <p>Wer macht was im Dorf – und wen spreche ich an?</p>
           </div>
-          <a class="btn" href="#termine">Zu den Terminen</a>
+        </div>
+        <div class="clubs">
+          <div class="club-list" id="clubList" role="tablist" aria-label="Vereine und Orte"></div>
+          <div class="club-panel" id="clubPanel" role="tabpanel" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -359,6 +403,18 @@
           </div>
         </div>
         <div class="contacts" id="contacts"></div>
+      </div>
+    </section>
+
+    <section class="block" id="service" aria-labelledby="serviceH">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="serviceH">Gut zu wissen</h2>
+            <p>Wichtige Nummern und Anlaufstellen – auch für alle, die neu im Ort sind.</p>
+          </div>
+        </div>
+        <div class="service" id="serviceGrid"></div>
       </div>
     </section>
 
@@ -723,6 +779,157 @@
     largeBtn.addEventListener("click", () => setLarge(!document.documentElement.classList.contains("large")));
     try { if (localStorage.getItem("rl-large") === "1") setLarge(true); } catch (_) {}
 
+
+    /* ---------- Vereine & Orte (aus dem Dorf-Baukasten) ---------- */
+    const ORTSRAT_MAIL = "ortsrat.redderse@gehrden.de";
+    const CLUBS = [
+      { id: "neu", titel: "Neu in Redderse", kurz: "Direkter Draht zum Ortsrat & offener Einstieg ins Dorfleben.", rubrik: "Herzlich willkommen",
+        absaetze: [
+          "Herzlich willkommen in Redderse (Stadt Gehrden)! Unsere Dorfveranstaltungen und die regelmäßigen Vereinsangebote stehen ausdrücklich allen Einwohnerinnen und Einwohnern offen – auch ganz ohne Vereinsmitgliedschaft.",
+          "Diese Terminseite bündelt alle wichtigen Termine, Angebote und Ansprechstellen für Jung und Alt an einem Ort."
+        ],
+        fakten: [["Ortsbürgermeister", "Lutz Genzky"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm"], ["Kontakt Ortsrat", ORTSRAT_MAIL]],
+        link: { label: "Alle Wochenangebote ansehen", ziel: "#woechentlich", gruppe: "alle" }, idee: true },
+      { id: "feuerwehr", titel: "Freiwillige Feuerwehr Redderse", kurz: "Aktive Wehr, Jugendfeuerwehr & Dienstabende am Gerätehaus.", rubrik: "Sicherheit & Kameradschaft",
+        absaetze: [
+          "Die Freiwillige Feuerwehr Redderse sorgt verlässlich für Brandschutz und Hilfeleistung im Ortsteil und prägt das Gemeinschaftsleben durch Übungsabende, Jugendarbeit und dörfliche Feste.",
+          "Neue Gesichter – ob in der Jugendfeuerwehr oder als Quereinsteiger in der aktiven Einsatzabteilung – sind jederzeit herzlich willkommen, unverbindlich vorbeizuschauen."
+        ],
+        fakten: [["Ortsbrandmeister", "Rüdiger Korsmeyer"], ["Regelmäßige Termine", "Dienstabend mittwochs & Jugendfeuerwehr jeden 2. Mittwoch (Uhrzeiten folgen)"], ["Standort", "Feuerwehrgerätehaus Redderse, Wiesenstraße"]],
+        link: { label: "Feuerwehr-Termine zeigen", ziel: "#termine", gruppe: "feuerwehr" } },
+      { id: "sport", titel: "Sport & SSG Redderse", kurz: "Kinderturnen, Yoga, Tischtennis & Fitness direkt im Dorf.", rubrik: "Bewegung für alle Generationen",
+        absaetze: [
+          "Bei der SSG Redderse stehen Spaß an Bewegung, Gesundheit und ein unkompliziertes Miteinander im Vordergrund – vom Kinderturnen über entspanntes Yoga und Fitness bis zum offenen Tischtennis-Abend im DGH.",
+          "Du möchtest einfach mal hineinschnuppern? Komm gern zu einer der wöchentlichen Runden dazu – die konkreten Sparten-Kontakte werden nach finaler Vereinsabstimmung ergänzt."
+        ],
+        fakten: [["1. Vorsitzende", "Simone Weigand"], ["Kontakt", "0173 2330136"], ["E-Mail", "simoneweigand71@web.de"]],
+        link: { label: "Sportangebote im Wochenplan", ziel: "#woechentlich", gruppe: "vereine" } },
+      { id: "drk", titel: "DRK-Ortsverein Redderse", kurz: "Gemeinschaft, Hilfsbereitschaft & Aktionen im Ort.", rubrik: "Soziales Engagement",
+        absaetze: [
+          "Der DRK-Ortsverein Redderse stärkt das soziale Miteinander im Dorf, organisiert gemeinnützige Aktionen und unterstützt örtliche Veranstaltungen mit tatkräftiger Hilfe.",
+          "Die genauen Termine und Treffzeiten werden aktuell gemeinsam abgestimmt und anschließend hier im Kalender eingetragen."
+        ],
+        fakten: [["1. Vorsitzende", "Gesa Rosentreter"], ["Treffen & Termine", "Termine folgen"], ["Mitmachen", "Interessierte & Helfende jederzeit willkommen"]],
+        link: { label: "Vereinstermine zeigen", ziel: "#termine", gruppe: "vereine" } },
+      { id: "liederkranz", titel: "Liederkranz Redderse", kurz: "Gemeinsames Singen jeden Donnerstag ab 19:00 Uhr.", rubrik: "Musik & Geselligkeit",
+        absaetze: [
+          "Der Gesangsverein Liederkranz Redderse pflegt Chorgesang und Geselligkeit und bereichert dörfliche Feste sowie Gedenktage musikalisch.",
+          "Lust aufs Mitsingen? Du brauchst keine Profistimme – schau einfach ganz unverbindlich donnerstags ab 19:00 Uhr bei einer Probe vorbei."
+        ],
+        fakten: [["1. Vorsitzender", "Ernst-August Hohmann"], ["Chorprobe", "Jeden Donnerstag ab 19:00 Uhr"], ["Ort", "DGH Redderse"]],
+        link: { label: "Chorprobe im Wochenplan", ziel: "#woechentlich", gruppe: "vereine" } },
+      { id: "kapelle", titel: "Kapellengemeinde & DGH", kurz: "Fachwerk-Kapelle von 1737 & Dorfgemeinschaftshaus.", rubrik: "Historischer Mittelpunkt & Treffpunkt",
+        absaetze: [
+          "Die denkmalgeschützte Fachwerk-Kapelle Redderse (1737–1738 erbaut) ist das älteste erhaltene Gemeinschaftsbauwerk im Ortskern und bietet einen besonderen Rahmen für Gottesdienste, Andachten und Begegnungen.",
+          "Das Dorfgemeinschaftshaus (DGH) am Tivoli 1 ist der zentrale Treffpunkt für Vereine, Gruppen und offene Dorfveranstaltungen."
+        ],
+        fakten: [["Kapellenvorstand", "Martina Winterberg"], ["Kapelle", "Obernfeldstraße 11, 30989 Gehrden-Redderse"], ["DGH", "Tivoli 1, 30989 Gehrden-Redderse"], ["DGH-Belegung", "Abstimmung über den Ortsrat & DGH-Plan"]],
+        link: { label: "Termine der Kapelle zeigen", ziel: "#termine", gruppe: "kapelle" } },
+      { id: "ortsrat", titel: "Ortsrat Redderse", kurz: "Öffentliche Sitzungen, Stuhlkreise & offenes Ohr fürs Dorf.", rubrik: "Kommunalpolitik vor Ort",
+        absaetze: [
+          "Der Ortsrat Redderse vertritt die Anliegen unserer Ortschaft gegenüber der Stadt Gehrden und unterstützt Vereine, Nachbarschaften sowie gemeinschaftliche Projekte.",
+          "Ob bei öffentlichen Ortsratssitzungen, im lockeren Stuhlkreis oder bei der Ortsbegehung – bring dich gerne ein!"
+        ],
+        fakten: [["Ortsbürgermeister", "Lutz Genzky"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm"], ["E-Mail", ORTSRAT_MAIL]],
+        link: { label: "Ortsrat-Termine zeigen", ziel: "#termine", gruppe: "ortsrat" }, idee: true }
+    ];
+
+    function factValue(v) {
+      if (/^[^\s@]+@[^\s@]+\.[a-z]+$/i.test(v)) return `<a href="mailto:${esc(v)}">${esc(v)}</a>`;
+      if (/^[0-9 ]{6,}$/.test(v)) return `<a href="tel:${v.replace(/\s/g, "")}">${esc(v)}</a>`;
+      return esc(v);
+    }
+
+    let activeClub = "neu";
+    const mobileQuery = window.matchMedia("(max-width: 720px)");
+
+    function renderClubs() {
+      $("#clubList").innerHTML = CLUBS.map((c) => `
+        <button class="club-btn" type="button" role="tab" id="club-${c.id}" data-club="${c.id}" aria-selected="${c.id === activeClub}" aria-controls="clubPanel">
+          <b>${esc(c.titel)}</b><span>${esc(c.kurz)}</span>
+        </button>`).join("");
+      renderClubPanel();
+    }
+
+    function renderClubPanel() {
+      const c = CLUBS.find((x) => x.id === activeClub);
+      const panel = $("#clubPanel");
+      panel.setAttribute("aria-labelledby", "club-" + c.id);
+      panel.innerHTML = `
+        <div class="kicker">${esc(c.rubrik)}</div>
+        <h3>${esc(c.titel)}</h3>
+        ${c.absaetze.map((t) => `<p>${esc(t)}</p>`).join("")}
+        <dl class="facts">${c.fakten.map(([l, v]) => `<dt>${esc(l)}</dt><dd>${factValue(v)}</dd>`).join("")}</dl>
+        <div class="club-actions">
+          <button class="btn ghost" type="button" data-goto="${c.link.ziel}" data-gruppe="${c.link.gruppe}">${esc(c.link.label)}</button>
+          ${c.idee ? `<a class="btn ghost" href="mailto:${ORTSRAT_MAIL}?subject=${encodeURIComponent("Idee für Redderse")}">Idee an den Ortsrat</a>` : ""}
+        </div>`;
+      // Handy: Details direkt unter den angetippten Verein schieben
+      const btn = document.getElementById("club-" + c.id);
+      if (mobileQuery.matches) btn.insertAdjacentElement("afterend", panel);
+      else $("#clubList").parentElement.appendChild(panel);
+    }
+
+    $("#clubList").addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-club]");
+      if (!b) return;
+      activeClub = b.dataset.club;
+      $("#clubList").querySelectorAll("[data-club]").forEach((x) => x.setAttribute("aria-selected", x === b));
+      renderClubPanel();
+      if (mobileQuery.matches) b.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+    mobileQuery.addEventListener("change", renderClubPanel);
+
+    document.addEventListener("click", (ev) => {
+      const g = ev.target.closest("[data-goto]");
+      if (!g) return;
+      const gruppe = g.dataset.gruppe;
+      const chip = document.querySelector(`.chip[data-g="${gruppe}"]`);
+      if (chip) chip.click();
+      document.querySelector(g.dataset.goto).scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* ---------- Gut zu wissen ---------- */
+    const SERVICE = [
+      { gruppe: "Im Notfall", c: "m2", items: [
+        { label: "Feuerwehr und Rettungsdienst", wert: "112", gross: true },
+        { label: "Polizei", wert: "110", gross: true },
+        { label: "Ärztlicher Bereitschaftsdienst", hinweis: "Wenn die Hausarztpraxis geschlossen ist", wert: "116 117", gross: true },
+        { label: "Sperr-Notruf für Karten und Online-Banking", wert: "116 116", gross: true }
+      ] },
+      { gruppe: "Stadt Gehrden", c: "week", items: [
+        { label: "Rathaus, Kirchstraße 1, 30989 Gehrden", wert: "05108 6404-0", link: "https://www.gehrden.de", linkText: "gehrden.de" },
+        { label: "Abfuhrtermine (aha)", hinweis: "Restmüll, Bio, Papier und Gelbe Tonne", link: "https://www.aha-region.de/abholtermine/abfuhrkalender", linkText: "Abfuhrkalender öffnen" }
+      ] },
+      { gruppe: "Im Ort", c: "m1", items: [
+        { label: "Ortsrat Redderse", wert: ORTSRAT_MAIL },
+        { label: "Dorfgemeinschaftshaus (DGH)", hinweis: "Tivoli 1, 30989 Gehrden-Redderse" },
+        { label: "Kapelle Redderse", hinweis: "Obernfeldstraße 11, 30989 Gehrden-Redderse" },
+        { label: "Feuerwehrgerätehaus", hinweis: "Wiesenstraße, 30989 Gehrden-Redderse" }
+      ] }
+    ];
+
+    function renderService() {
+      $("#serviceGrid").innerHTML = SERVICE.map((g) => `
+        <div class="service-col" style="--sc:var(--m-${g.c});--st:var(--m-${g.c}-t)">
+          <h3>${esc(g.gruppe)}</h3>
+          ${g.items.map((it) => {
+            const vals = [];
+            if (it.wert) {
+              const isMail = it.wert.includes("@");
+              const href = isMail ? "mailto:" + it.wert : "tel:" + it.wert.replace(/[\s-]/g, "");
+              vals.push(`<a class="${it.gross ? "big" : ""}" href="${href}">${esc(it.wert)}</a>`);
+            }
+            if (it.link) vals.push(`<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.linkText)} ›</a>`);
+            return `<div class="service-item">
+              <div class="lbl">${esc(it.label)}</div>
+              ${it.hinweis ? `<div class="hint">${esc(it.hinweis)}</div>` : ""}
+              ${vals.length ? `<div class="val">${vals.join("")}</div>` : ""}
+            </div>`;
+          }).join("")}
+        </div>`).join("");
+    }
+
     /* ---------- Kopfbereich (Jahr, Zeitraum, Stand) ---------- */
     function renderMeta() {
       const upcoming = EVENTS.filter((e) => !isPast(e));
@@ -752,6 +959,8 @@
     async function start() {
       renderFilters();
       renderContacts();
+      renderClubs();
+      renderService();
       try {
         const res = await fetch("daten/termine.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error(res.status);
