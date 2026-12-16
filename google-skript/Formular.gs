@@ -8,6 +8,10 @@
 
 const BLATT = "Meldungen";
 
+// ID der Google-Tabelle (aus der Adresse: .../spreadsheets/d/<ID>/edit).
+// Leer lassen, wenn das Skript direkt in der Tabelle (Erweiterungen → Apps Script) steckt.
+const TABELLE_ID = "";
+
 // Optional: E-Mail-Adresse(n), die bei jeder neuen Meldung benachrichtigt werden.
 // Mehrere Adressen mit Komma trennen. Leer lassen = keine E-Mail.
 const BENACHRICHTIGEN = "";
@@ -22,7 +26,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const tabelle = SpreadsheetApp.getActiveSpreadsheet();
+    const tabelle = tabelle_();
     const blatt = tabelle.getSheetByName(BLATT) || tabelle.insertSheet(BLATT);
     if (blatt.getLastRow() === 0) {
       blatt.appendRow(SPALTEN);
@@ -51,10 +55,14 @@ function doPost(e) {
       subject: "Redderse Live: neue Meldung (" + text_(p.art, 40) + ")",
       body: "Art: " + text_(p.art, 40) + (p.bereich ? "\nBereich: " + text_(p.bereich, 80) : "") +
             "\nVon: " + wer + "\n\n" + text_(p.nachricht, 3000) +
-            "\n\nAlle Meldungen: " + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+            "\n\nAlle Meldungen: " + tabelle_().getUrl()
     });
   }
   return antwort_({ ok: true });
+}
+
+function tabelle_() {
+  return TABELLE_ID ? SpreadsheetApp.openById(TABELLE_ID) : SpreadsheetApp.getActiveSpreadsheet();
 }
 
 // Kurzer Test im Browser: zeigt nur, dass das Skript läuft
