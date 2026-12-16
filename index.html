@@ -968,14 +968,29 @@
       else $("#clubList").parentElement.appendChild(panel);
     }
 
-    $("#clubList").addEventListener("click", (ev) => {
-      const b = ev.target.closest("[data-club]");
-      if (!b) return;
+    function selectClub(b) {
+      if (b.dataset.club === activeClub) return false;
       activeClub = b.dataset.club;
       $("#clubList").querySelectorAll("[data-club]").forEach((x) => x.setAttribute("aria-selected", x === b));
       renderClubPanel();
+      return true;
+    }
+    $("#clubList").addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-club]");
+      if (!b) return;
+      selectClub(b);
       if (mobileQuery.matches) b.scrollIntoView({ block: "start", behavior: "smooth" });
     });
+    // Computer: Details schon beim Drüberfahren zeigen (kurze Verzögerung gegen Flackern)
+    const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let hoverTimer;
+    $("#clubList").addEventListener("mouseover", (ev) => {
+      const b = ev.target.closest("[data-club]");
+      if (!b || !hoverQuery.matches || mobileQuery.matches) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => selectClub(b), 120);
+    });
+    $("#clubList").addEventListener("mouseleave", () => clearTimeout(hoverTimer));
     mobileQuery.addEventListener("change", renderClubPanel);
 
     document.addEventListener("click", (ev) => {
