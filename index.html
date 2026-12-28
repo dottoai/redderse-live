@@ -112,6 +112,8 @@
     .btn { display: inline-flex; align-items: center; gap: .45rem; border: none; border-radius: 12px; padding: .6rem 1rem; font-weight: 700; font-size: .92rem; background: var(--gelb); color: var(--gelb-text); text-decoration: none; }
     .btn:hover { background: var(--gelb-hover); }
     .btn.ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn.grau { background: #e8e6df; color: var(--text); }
+    .btn.grau:hover { background: #dcd9d0; }
     .btn.ghost:hover { background: var(--gelb-soft); }
 
     .filter-reset { margin-top: .6rem; }
@@ -378,7 +380,7 @@
             <p><span id="rangeLabel">Januar bis Juni 2027</span> · <span id="countLabel"></span><span id="standLabel"></span></p>
             <button class="btn ghost filter-reset" type="button" hidden></button>
           </div>
-          <button class="btn" type="button" id="icsAllBtn">📅 Alle Termine in meinen Kalender</button>
+          <button class="btn grau" type="button" id="icsAllBtn">📅 Alle Termine in meinen Kalender</button>
         </div>
         <div class="months" id="months" aria-live="polite"></div>
       </div>
