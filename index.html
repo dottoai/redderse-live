@@ -701,7 +701,7 @@
               <div class="w-item${w.pitch ? " has-pitch" : ""}"${w.pitch ? ` tabindex="0" role="button" aria-expanded="false"` : ""}>
                 <div class="ev-title">${esc(w.title)}${w.pitch ? `<span class="w-hint" aria-hidden="true">Warum mitmachen?</span>` : ""}</div>
                 <div class="ev-meta">
-                  <span>${w.from ? `${ICON_TIME} ${w.from} bis ${w.to} Uhr` : `${ICON_TIME} <span class="tbd">Uhrzeit folgt</span>`}${w.note ? ` (${esc(w.note)})` : ""}</span>
+                  <span>${w.from ? `${ICON_TIME} ${w.to ? `${w.from} bis ${w.to}` : `ab ${w.from}`} Uhr` : `${ICON_TIME} <span class="tbd">Uhrzeit folgt</span>`}${w.note ? ` (${esc(w.note)})` : ""}</span>
                   <span>${placeHtml(w.place)}</span>
                 </div>
                 ${w.pitch ? `<div class="w-pitch"><div><p>${esc(w.pitch)}</p></div></div>` : ""}
@@ -849,7 +849,7 @@
           "Die Freiwillige Feuerwehr Redderse sorgt verlässlich für Brandschutz und Hilfeleistung im Ortsteil und prägt das Gemeinschaftsleben durch Übungsabende, Jugendarbeit und dörfliche Feste.",
           "Neue Gesichter – ob in der Jugendfeuerwehr oder als Quereinsteiger in der aktiven Einsatzabteilung – sind jederzeit herzlich willkommen, unverbindlich vorbeizuschauen."
         ],
-        fakten: [["Ortsbrandmeister", "Rüdiger Korsmeyer"], ["Regelmäßige Termine", "Dienstabend mittwochs & Jugendfeuerwehr jeden 2. Mittwoch (Uhrzeiten folgen)"], ["Standort", "Feuerwehrgerätehaus Redderse, Wiesenstraße"]],
+        fakten: [["Ortsbrandmeister", "Rüdiger Korsmeyer"], ["Regelmäßige Termine", "Dienstabend mittwochs um 17:15 Uhr, Jugendfeuerwehr jeden 2. Mittwoch um 17:15 Uhr"], ["Standort", "Feuerwehrgerätehaus Redderse, Wiesenstraße"]],
         link: { label: "Feuerwehr-Termine zeigen", ziel: "#termine", gruppe: "feuerwehr" } },
       { id: "sport", titel: "Sport & SSG Redderse", kurz: "Kinderturnen, Yoga, Tischtennis & Fitness direkt im Dorf.", rubrik: "Bewegung für alle Generationen",
         absaetze: [

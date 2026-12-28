@@ -208,7 +208,7 @@
     {
       "weekday": 3,
       "title": "Jugendfeuerwehr und Kleinlöschmeisterdienst",
-      "from": null,
+      "from": "17:15",
       "to": null,
       "note": "zweiwöchentlich",
       "place": "Gerätehaus FFW",
