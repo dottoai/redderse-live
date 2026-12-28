@@ -1,4 +1,4 @@
-# Redderse Live
+# Redderse online
 
 Veranstaltungskalender für Redderse – die Termine kommen automatisch aus dem Google Kalender.
 
