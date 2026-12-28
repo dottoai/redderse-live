@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#3f8f3a" />
-  <title>Redderse Live – Veranstaltungen 2027</title>
+  <title>Redderse online – Veranstaltungen 2027</title>
   <meta name="description" content="Das ist los in unserem Dorf: Alle Veranstaltungen, wöchentlichen Termine und Ansprechpartner in Redderse." />
   <link rel="icon" href="bilder/wappen.png" />
   <style>
@@ -65,7 +65,7 @@
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #e0412c; display: inline-block; margin-left: .2rem; animation: pulse 2s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
     .topnav { display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; }
-    .topnav a { text-decoration: none; color: var(--muted); font-size: .85rem; font-weight: 600; padding: .3rem .6rem; border-radius: 999px; }
+    .topnav a { text-decoration: none; color: var(--text); font-size: .88rem; font-weight: 800; padding: .3rem .5rem; border-radius: 999px; }
     .topnav a:hover { background: var(--green-soft); color: var(--green-dark); }
     .pill-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: .3rem .75rem; font-size: .85rem; font-weight: 700; color: var(--text); }
     .pill-btn[aria-pressed="true"] { background: var(--green); color: #fff; border-color: var(--green); }
@@ -89,18 +89,6 @@
     .next-count { margin-left: auto; background: var(--green-soft); color: var(--green-dark); font-weight: 800; border-radius: 12px; padding: .45rem .8rem; font-size: .95rem; white-space: nowrap; }
 
     .village { display: block; width: 100%; height: auto; margin-top: 1.4rem; }
-    .info-wappen { background: #fff; border-radius: 18px; padding: .8rem; }
-
-    /* ---------- Controls ---------- */
-    .controls { position: sticky; top: 0; z-index: 10; background: rgba(251,250,246,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: .7rem 0; }
-    .controls .wrap { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
-    .chips { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
-    .search-toggle { display: none; }
-    .chip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: .32rem .8rem; font-size: .86rem; font-weight: 600; color: var(--text); }
-    .chip[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
-    .search { margin-left: auto; display: flex; align-items: center; gap: .5rem; }
-    .search input[type="search"] { border: 1px solid var(--border); border-radius: 999px; padding: .38rem .9rem; font: inherit; font-size: .9rem; width: 200px; background: #fff; }
-    .search label { font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: .3rem; white-space: nowrap; }
 
     /* ---------- Sections ---------- */
     section.block { padding: 2.2rem 0 .5rem; }
@@ -111,6 +99,8 @@
     .btn:hover { background: var(--green-dark); }
     .btn.ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     .btn.ghost:hover { background: var(--green-soft); }
+
+    .filter-reset { margin-top: .6rem; }
 
     .months { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; align-items: start; }
     .month { min-width: 0; }
@@ -128,7 +118,7 @@
     .ev-meta svg { width: 14px; height: 14px; flex: none; }
     .tbd { font-style: italic; }
     .ev-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; align-items: center; }
-    .tag { font-size: .72rem; font-weight: 700; border-radius: 999px; padding: .1rem .55rem; background: #f0eee7; color: var(--muted); }
+    .tag { font-size: .72rem; font-weight: 700; border-radius: 999px; padding: .1rem .55rem; background: var(--m-m0); color: var(--m-m0-t); }
     .mini { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: .12rem .6rem; font-size: .74rem; font-weight: 700; color: var(--text); }
     .mini:hover { background: var(--green-soft); border-color: var(--green); }
     .empty { text-align: center; color: var(--muted); padding: 2rem; background: var(--surface); border-radius: var(--radius); border: 1px dashed var(--border); }
@@ -236,12 +226,6 @@
     .service-item .val a:hover { text-decoration: underline; }
     .service-item .val a.big { font-size: 1.5rem; letter-spacing: .02em; }
 
-    /* ---------- Info ---------- */
-    .info { background: var(--green-soft); border-radius: 28px; padding: 1.8rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; margin: 2.5rem 0 1rem; }
-    .info h2 { font-size: 1.4rem; margin-bottom: .4rem; }
-    .info p { color: #33443a; }
-    .info .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
-
     footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .85rem; text-align: center; }
 
     .toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translate(-50%, 250%); visibility: hidden; background: var(--text); color: #fff; padding: .6rem 1.1rem; border-radius: 12px; font-size: .9rem; font-weight: 600; transition: transform .25s; z-index: 50; }
@@ -271,18 +255,6 @@
       .next-count { margin-left: 0; align-self: start; font-size: .8rem; padding: .3rem .6rem; border-radius: 999px; }
 
       .village { width: calc(100% + 2rem); max-width: none; margin: 1rem -1rem 0; }
-
-      .controls { padding: .55rem 0; }
-      .controls .wrap { padding: 0; gap: 0; }
-      .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 0 1rem; width: 100%;
-               -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
-      .chips::-webkit-scrollbar { display: none; }
-      .chip { flex: none; padding: .45rem .9rem; font-size: .9rem; }
-      .search-toggle { display: inline-flex; }
-      .search { display: none; width: calc(100% - 2rem); margin: .55rem 1rem 0; gap: .6rem; }
-      .controls.search-open .search { display: flex; }
-      .search input[type="search"] { flex: 1; width: auto; min-width: 0; font-size: 16px; padding: .5rem .9rem; }
-      .search label { font-size: .82rem; }
 
       section.block { padding-top: 1.8rem; }
       .section-head { margin-bottom: .9rem; }
@@ -319,17 +291,13 @@
       .idea-types { grid-template-columns: 1fr; gap: .5rem; }
       .field-row { grid-template-columns: 1fr; }
       #ideaSubmit { width: 100%; justify-content: center; padding: .85rem 1rem; }
-      .info { grid-template-columns: 1fr; padding: 1.4rem 1.2rem; border-radius: 22px; margin-top: 2rem; }
-      .info-wappen { display: none; }
-      .info .actions { flex-direction: column; }
-      .info .actions .btn { justify-content: center; padding: .8rem 1rem; }
       .toast { bottom: calc(1rem + env(safe-area-inset-bottom)); max-width: calc(100% - 2rem); text-align: center; }
       footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
     }
 
     @media print {
       :root { --base: 12px; }
-      .topbar, .controls, .village, .mini, .w-hint, .w-pitch, #mitmachen, .club-actions, .info .actions, .next, .toast, .section-head .btn { display: none !important; }
+      .topbar, .filter-reset, .village, .mini, .w-hint, .w-pitch, #mitmachen, .club-actions, .next, .toast, .section-head .btn { display: none !important; }
       body { background: #fff; }
       .hero { padding-top: 0; }
       .event.past { opacity: 1; }
@@ -346,7 +314,7 @@
     <div class="wrap">
       <a class="brand" href="#top" id="top">
         <img src="bilder/wappen.png" alt="" />
-        <span>Redderse <span class="live">Live</span><span class="live-dot" aria-hidden="true"></span></span>
+        <span>Redderse <span class="live">online</span><span class="live-dot" aria-hidden="true"></span></span>
       </a>
       <nav class="topnav" aria-label="Seitenbereiche">
         <a href="#termine">Termine</a>
@@ -365,7 +333,7 @@
       <div class="hero-grid">
         <div>
           <p class="kicker">Ortschaft Redderse · Stadt Gehrden</p>
-          <h1>Veranstaltungen<br />in <strong>Redderse</strong></h1>
+          <h1>Redderse <strong>online</strong></h1>
           <p class="claim">Das ist los in unserem Dorf</p>
         </div>
         <div class="hero-badges">
@@ -380,12 +348,6 @@
     </div>
   </header>
 
-  <div class="controls" role="search">
-    <div class="wrap" id="filters">
-      <span class="sr-only">Termine filtern</span>
-    </div>
-  </div>
-
   <main>
     <section class="block" id="termine" aria-labelledby="termineH">
       <div class="wrap">
@@ -393,6 +355,7 @@
           <div>
             <h2 id="termineH">Veranstaltungen</h2>
             <p><span id="rangeLabel">Januar bis Juni 2027</span> · <span id="countLabel"></span><span id="standLabel"></span></p>
+            <button class="btn ghost filter-reset" type="button" hidden></button>
           </div>
           <button class="btn" type="button" id="icsAllBtn">📅 Alle Termine in meinen Kalender</button>
         </div>
@@ -406,6 +369,7 @@
           <div>
             <h2 id="weeklyH">Wöchentliche Termine</h2>
             <p>Regelmäßige Angebote – einfach vorbeikommen und mitmachen.</p>
+            <button class="btn ghost filter-reset" type="button" hidden></button>
           </div>
         </div>
         <div class="weekly" id="weekly"></div>
@@ -451,7 +415,6 @@
                 <option>Freiwillige Feuerwehr Redderse</option>
                 <option>Sport &amp; SSG Redderse</option>
                 <option>DRK-Ortsverein Redderse</option>
-                <option>Liederkranz Redderse</option>
                 <option>Kapellengemeinde &amp; DGH</option>
                 <option>Ortsrat Redderse</option>
                 <option>Dorfveranstaltungen (z. B. Feste, Aufräumaktion)</option>
@@ -517,26 +480,12 @@
       </div>
     </section>
 
-    <div class="wrap">
-      <aside class="info">
-        <div>
-          <h2>Immer aktuell informiert</h2>
-          <p>Alle Termine und viele weitere Infos findet ihr auf <a href="https://www.redderse-online.de" target="_blank" rel="noopener" style="white-space:nowrap"><strong>www.redderse-online.de</strong></a>. Änderungen und zusätzliche Termine gibt es online.</p>
-          <div class="actions">
-            <button class="btn" type="button" id="icsAllBtn2">📅 Kalenderdatei laden</button>
-            <button class="btn ghost" type="button" id="shareBtn">🔗 Seite teilen</button>
-            <button class="btn ghost" type="button" onclick="window.print()">🖨️ Drucken</button>
-          </div>
-        </div>
-        <img class="info-wappen" src="bilder/wappen.png" alt="" width="112" />
-      </aside>
-    </div>
   </main>
 
   <footer>
     <div class="wrap">
       <p class="disclaimer">Diese Terminübersicht dient ausschließlich der Bürgerinformation und ersetzt keine offizielle Einladung der Vereine oder des Ortsrates.</p>
-      <p>Redderse Live · Ortsrat Redderse &amp; Dorfgemeinschaft Redderse · Ortschaft Redderse, Stadt Gehrden · Angaben ohne Gewähr</p>
+      <p>Redderse online · Ortsrat Redderse &amp; Dorfgemeinschaft Redderse · Ortschaft Redderse, Stadt Gehrden · Angaben ohne Gewähr</p>
     </div>
   </footer>
 
@@ -564,7 +513,6 @@
 
     const CONTACTS = [
       { name: "Lutz Genzky", role: "Ortsbürgermeister", org: "Wählergemeinschaft Redderse", email: "lutz.genzky@t-online.de" },
-      { name: "Ernst-August Hohmann", role: "1. Vorsitzender", org: "Liederkranz" },
       { name: "Rüdiger Korsmeyer", role: "Ortsbrandmeister", org: "Freiwillige Feuerwehr", phone: "05108 3818", email: "hannopost@gmx.de" },
       { name: "Gesa Rosentreter", role: "1. Vorsitzende", org: "DRK-Ortsverband", phone: "05108 1547", email: "legeto@web.de" },
       { name: "Simone Weigand", role: "1. Vorsitzende", org: "SSG (Spiel- und Sportgemeinschaft)", phone: "0173 2330136", email: "simoneweigand71@web.de" },
@@ -610,7 +558,7 @@
         });
     }
 
-    const state = { group: "alle", q: "", hidePast: false };
+    const state = { group: "alle" };
     const now = new Date();
     const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const isPast = (e) => new Date(e.date + "T23:59:59") < now;
@@ -627,45 +575,25 @@
     }
 
     /* ---------- Filter ---------- */
-    function renderFilters() {
-      const chips = [["alle", "Alle"], ...Object.entries(GROUPS)];
-      $("#filters").innerHTML =
-        `<div class="chips"><button class="chip search-toggle" type="button" id="searchToggle" aria-expanded="false" aria-label="Suche öffnen">🔍</button>` +
-        chips.map(([k, l]) => `<button class="chip" type="button" data-g="${k}" aria-pressed="${state.group === k}">${esc(l)}</button>`).join("") +
-        `</div>` +
-        `<div class="search">
-           <input type="search" id="q" placeholder="Suchen …" aria-label="Termine durchsuchen" value="${esc(state.q)}" />
-           <label><input type="checkbox" id="hidePast" ${state.hidePast ? "checked" : ""} /> Vergangene ausblenden</label>
-         </div>`;
-      $("#filters").querySelectorAll(".chip[data-g]").forEach((b) =>
-        b.addEventListener("click", () => {
-          state.group = b.dataset.g;
-          $("#filters").querySelectorAll(".chip[data-g]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-          renderEvents(); renderWeekly();
-        })
-      );
-      $("#searchToggle").addEventListener("click", (ev) => {
-        const open = document.querySelector(".controls").classList.toggle("search-open");
-        ev.currentTarget.setAttribute("aria-expanded", open);
-        ev.currentTarget.setAttribute("aria-pressed", open);
-        if (open) $("#q").focus();
+    // Gesetzt über die Knöpfe bei "Vereine & Orte", z. B. "Feuerwehr-Termine zeigen"
+    function setGroup(group) {
+      state.group = group;
+      document.querySelectorAll(".filter-reset").forEach((b) => {
+        b.hidden = group === "alle";
+        b.textContent = `Nur ${GROUPS[group] || ""} – alle anzeigen ✕`;
       });
-      $("#q").addEventListener("input", (ev) => { state.q = ev.target.value.trim().toLowerCase(); renderEvents(); renderWeekly(); });
-      $("#hidePast").addEventListener("change", (ev) => { state.hidePast = ev.target.checked; renderEvents(); });
+      renderEvents(); renderWeekly();
     }
+    document.querySelectorAll(".filter-reset").forEach((b) => b.addEventListener("click", () => setGroup("alle")));
 
     function matches(item) {
       if (state.group !== "alle" && item.group !== state.group) return false;
-      if (state.q) {
-        const hay = [item.title, item.desc, item.place, GROUPS[item.group]].join(" ").toLowerCase();
-        if (!hay.includes(state.q)) return false;
-      }
       return true;
     }
 
     /* ---------- Termine ---------- */
     function renderEvents() {
-      const list = EVENTS.filter(matches).filter((e) => !(state.hidePast && isPast(e)));
+      const list = EVENTS.filter(matches);
       $("#countLabel").textContent = list.length === 1 ? "1 Termin" : `${list.length} Termine`;
       if (!list.length) {
         $("#months").innerHTML = `<div class="empty">Keine passenden Termine gefunden.</div>`;
@@ -727,7 +655,7 @@
       const upcoming = EVENTS.filter((e) => !isPast(e)).sort((a, b) => a.d - b.d);
       const box = $("#nextBox");
       if (!upcoming.length) {
-        box.innerHTML = `<div><div class="next-label">Redderse Live</div><div class="next-title">Gerade stehen keine Termine an – neue Termine folgen bald.</div></div>`;
+        box.innerHTML = `<div><div class="next-label">Redderse online</div><div class="next-title">Gerade stehen keine Termine an – neue Termine folgen bald.</div></div>`;
         return;
       }
       const e = upcoming[0];
@@ -828,8 +756,8 @@
 
     function downloadIcs(events, filename) {
       const ics = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Redderse Live//Veranstaltungen 2027//DE", "CALSCALE:GREGORIAN",
-        "X-WR-CALNAME:Redderse Live", "X-WR-TIMEZONE:Europe/Berlin",
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Redderse online//Veranstaltungen 2027//DE", "CALSCALE:GREGORIAN",
+        "X-WR-CALNAME:Redderse online", "X-WR-TIMEZONE:Europe/Berlin",
         "BEGIN:VTIMEZONE", "TZID:Europe/Berlin",
         "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT",
         "BEGIN:STANDARD", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD",
@@ -849,7 +777,6 @@
       downloadIcs(list.length ? list : EVENTS, "redderse-termine-2027.ics");
     }
     $("#icsAllBtn").addEventListener("click", downloadAll);
-    $("#icsAllBtn2").addEventListener("click", downloadAll);
 
     /* ---------- Teilen, Toast, Schrift ---------- */
     async function share(title, text, url) {
@@ -859,7 +786,6 @@
       try { await navigator.clipboard.writeText(text + "\n" + url); toast("In die Zwischenablage kopiert"); }
       catch (_) { toast("Teilen nicht möglich"); }
     }
-    $("#shareBtn").addEventListener("click", () => share("Redderse Live", "Das ist los in Redderse – alle Veranstaltungen 2027:", location.href.split("#")[0]));
 
     let toastTimer;
     function toast(msg) {
@@ -879,14 +805,14 @@
 
 
     /* ---------- Vereine & Orte (aus dem Dorf-Baukasten) ---------- */
-    const ORTSRAT_KONTAKT = "Über das Formular „Mitmachen & Ideen“ (E-Mail-Adresse folgt)";
+    const ORTSRAT_MAIL = "ortsrat@redderse-online.de";
     const CLUBS = [
       { id: "neu", titel: "Neu in Redderse", kurz: "Direkter Draht zum Ortsrat & offener Einstieg ins Dorfleben.", rubrik: "Herzlich willkommen",
         absaetze: [
           "Herzlich willkommen in Redderse (Stadt Gehrden)! Unsere Dorfveranstaltungen und die regelmäßigen Vereinsangebote stehen ausdrücklich allen Einwohnerinnen und Einwohnern offen – auch ganz ohne Vereinsmitgliedschaft.",
           "Diese Terminseite bündelt alle wichtigen Termine, Angebote und Ansprechstellen für Jung und Alt an einem Ort."
         ],
-        fakten: [["Ortsbürgermeister", "Lutz Genzky"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm"], ["Kontakt Ortsrat", ORTSRAT_KONTAKT]],
+        fakten: [["Ortsbürgermeister", "Lutz Genzky"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm"], ["Kontakt Ortsrat", ORTSRAT_MAIL]],
         link: { label: "Alle Wochenangebote ansehen", ziel: "#woechentlich", gruppe: "alle" }, idee: true },
       { id: "feuerwehr", titel: "Freiwillige Feuerwehr Redderse", kurz: "Aktive Wehr, Jugendfeuerwehr & Dienstabende am Gerätehaus.", rubrik: "Sicherheit & Kameradschaft",
         absaetze: [
@@ -909,13 +835,6 @@
         ],
         fakten: [["1. Vorsitzende", "Gesa Rosentreter"], ["Treffen & Termine", "Termine folgen"], ["Mitmachen", "Interessierte & Helfende jederzeit willkommen"]],
         link: { label: "Vereinstermine zeigen", ziel: "#termine", gruppe: "vereine" } },
-      { id: "liederkranz", titel: "Liederkranz Redderse", kurz: "Gemeinsames Singen jeden Donnerstag ab 19:00 Uhr.", rubrik: "Musik & Geselligkeit",
-        absaetze: [
-          "Der Gesangsverein Liederkranz Redderse pflegt Chorgesang und Geselligkeit und bereichert dörfliche Feste sowie Gedenktage musikalisch.",
-          "Lust aufs Mitsingen? Du brauchst keine Profistimme – schau einfach ganz unverbindlich donnerstags ab 19:00 Uhr bei einer Probe vorbei."
-        ],
-        fakten: [["1. Vorsitzender", "Ernst-August Hohmann"], ["Chorprobe", "Jeden Donnerstag ab 19:00 Uhr"], ["Ort", "DGH Redderse"]],
-        link: { label: "Chorprobe im Wochenplan", ziel: "#woechentlich", gruppe: "vereine" } },
       { id: "kapelle", titel: "Kapellengemeinde & DGH", kurz: "Fachwerk-Kapelle von 1737 & Dorfgemeinschaftshaus.", rubrik: "Historischer Mittelpunkt & Treffpunkt",
         absaetze: [
           "Die denkmalgeschützte Fachwerk-Kapelle Redderse (1737–1738 erbaut) ist das älteste erhaltene Gemeinschaftsbauwerk im Ortskern und bietet einen besonderen Rahmen für Gottesdienste, Andachten und Begegnungen.",
@@ -928,7 +847,7 @@
           "Der Ortsrat Redderse vertritt die Anliegen unserer Ortschaft gegenüber der Stadt Gehrden und unterstützt Vereine, Nachbarschaften sowie gemeinschaftliche Projekte.",
           "Ob bei öffentlichen Ortsratssitzungen, im lockeren Stuhlkreis oder bei der Ortsbegehung – bring dich gerne ein!"
         ],
-        fakten: [["Ortsbürgermeister", "Lutz Genzky (RWG)"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm (RWG)"], ["Mitglieder", "Dr. Götz Ehlerding, Lena Riemenschneider, Christine Schuster, Nina Grote, Jehan Dietrich (alle RWG)"], ["Wahlperiode", "2026–2031"], ["Kontakt", ORTSRAT_KONTAKT]],
+        fakten: [["Ortsbürgermeister", "Lutz Genzky (RWG)"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm (RWG)"], ["Mitglieder", "Dr. Götz Ehlerding, Lena Riemenschneider, Christine Schuster, Nina Grote, Jehan Dietrich (alle RWG)"], ["Wahlperiode", "2026–2031"], ["Kontakt", ORTSRAT_MAIL]],
         link: { label: "Ortsrat-Termine zeigen", ziel: "#termine", gruppe: "ortsrat" }, idee: true }
     ];
 
@@ -996,9 +915,7 @@
     document.addEventListener("click", (ev) => {
       const g = ev.target.closest("[data-goto]");
       if (!g) return;
-      const gruppe = g.dataset.gruppe;
-      const chip = document.querySelector(`.chip[data-g="${gruppe}"]`);
-      if (chip) chip.click();
+      setGroup(g.dataset.gruppe);
       document.querySelector(g.dataset.goto).scrollIntoView({ behavior: "smooth" });
     });
 
@@ -1015,8 +932,9 @@
         { label: "Abfuhrtermine (aha)", hinweis: "Restmüll, Bio, Papier und Gelbe Tonne", link: "https://www.aha-region.de/abholtermine/abfuhrkalender", linkText: "Abfuhrkalender öffnen" }
       ] },
       { gruppe: "Im Ort", c: "m1", items: [
-        { label: "Ortsrat Redderse", hinweis: "Ideen, Hinweise und Anliegen", link: "#mitmachen", linkText: "Zum Formular „Mitmachen & Ideen“", intern: true },
+        { label: "Ortsrat Redderse", hinweis: "Ideen, Hinweise und Anliegen", wert: ORTSRAT_MAIL, link: "#mitmachen", linkText: "Zum Formular „Mitmachen & Ideen“", intern: true },
         { label: "Dorfgemeinschaftshaus (DGH)", hinweis: "Tivoli 1, 30989 Gehrden-Redderse" },
+        { label: "Private Feiern", hinweis: "Bitte gerne bei Lutz Genzky (Ortsbürgermeister) melden", wert: "lutz.genzky@t-online.de" },
         { label: "Kapelle Redderse", hinweis: "Obernfeldstraße 11, 30989 Gehrden-Redderse" },
         { label: "Feuerwehrgerätehaus", hinweis: "Wiesenstraße, 30989 Gehrden-Redderse" }
       ] }
@@ -1097,7 +1015,7 @@
         name: anon ? "" : $("#name").value.trim(),
         kontakt,
         anonym: anon ? "ja" : "nein",
-        seite: "Redderse Live"
+        seite: "Redderse online"
       });
       const btn = $("#ideaSubmit");
       btn.disabled = true; btn.textContent = "Wird gesendet …";
@@ -1150,7 +1068,6 @@
 
     /* ---------- Start ---------- */
     async function start() {
-      renderFilters();
       renderContacts();
       renderClubs();
       renderService();
@@ -1165,7 +1082,7 @@
         STAND = data.stand || null;
       } catch (err) {
         $("#months").innerHTML = `<div class="empty">Die Termine konnten gerade nicht geladen werden. Bitte später noch einmal versuchen.</div>`;
-        $("#nextBox").innerHTML = `<div><div class="next-label">Redderse Live</div><div class="next-title">Termine werden geladen …</div></div>`;
+        $("#nextBox").innerHTML = `<div><div class="next-label">Redderse online</div><div class="next-title">Termine werden geladen …</div></div>`;
         return;
       }
       renderMeta();

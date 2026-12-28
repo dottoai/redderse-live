@@ -214,15 +214,6 @@
       "place": "Gerätehaus FFW",
       "group": "feuerwehr",
       "pitch": "Teamgeist, Technik und echte Abenteuer! Hier lernst du, wie die Feuerwehr arbeitet, und erlebst eine Gemeinschaft, die zusammenhält. Neugierig? Komm zum Reinschnuppern vorbei."
-    },
-    {
-      "weekday": 4,
-      "title": "Liederkranz Probe",
-      "from": "19:00",
-      "to": "21:00",
-      "place": "DGH",
-      "group": "vereine",
-      "pitch": "Singen macht glücklich! Ob geübte Stimme oder Duschsänger – im Liederkranz zählen die Freude an der Musik und die Gemeinschaft. Neue Stimmen sind herzlich willkommen."
     }
   ]
 }
