@@ -805,14 +805,14 @@
 
 
     /* ---------- Vereine & Orte (aus dem Dorf-Baukasten) ---------- */
-    const ORTSRAT_MAIL = "ortsrat@redderse-online.de";
+    const ORTSRAT_KONTAKT = "Über das Formular „Mitmachen & Ideen“ (E-Mail-Adresse folgt)";
     const CLUBS = [
       { id: "neu", titel: "Neu in Redderse", kurz: "Direkter Draht zum Ortsrat & offener Einstieg ins Dorfleben.", rubrik: "Herzlich willkommen",
         absaetze: [
           "Herzlich willkommen in Redderse (Stadt Gehrden)! Unsere Dorfveranstaltungen und die regelmäßigen Vereinsangebote stehen ausdrücklich allen Einwohnerinnen und Einwohnern offen – auch ganz ohne Vereinsmitgliedschaft.",
           "Diese Terminseite bündelt alle wichtigen Termine, Angebote und Ansprechstellen für Jung und Alt an einem Ort."
         ],
-        fakten: [["Ortsbürgermeister", "Lutz Genzky"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm"], ["Kontakt Ortsrat", ORTSRAT_MAIL]],
+        fakten: [["Ortsbürgermeister", "Lutz Genzky"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm"], ["Kontakt Ortsrat", ORTSRAT_KONTAKT]],
         link: { label: "Alle Wochenangebote ansehen", ziel: "#woechentlich", gruppe: "alle" }, idee: true },
       { id: "feuerwehr", titel: "Freiwillige Feuerwehr Redderse", kurz: "Aktive Wehr, Jugendfeuerwehr & Dienstabende am Gerätehaus.", rubrik: "Sicherheit & Kameradschaft",
         absaetze: [
@@ -847,7 +847,7 @@
           "Der Ortsrat Redderse vertritt die Anliegen unserer Ortschaft gegenüber der Stadt Gehrden und unterstützt Vereine, Nachbarschaften sowie gemeinschaftliche Projekte.",
           "Ob bei öffentlichen Ortsratssitzungen, im lockeren Stuhlkreis oder bei der Ortsbegehung – bring dich gerne ein!"
         ],
-        fakten: [["Ortsbürgermeister", "Lutz Genzky (RWG)"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm (RWG)"], ["Mitglieder", "Dr. Götz Ehlerding, Lena Riemenschneider, Christine Schuster, Nina Grote, Jehan Dietrich (alle RWG)"], ["Wahlperiode", "2026–2031"], ["Kontakt", ORTSRAT_MAIL]],
+        fakten: [["Ortsbürgermeister", "Lutz Genzky (RWG)"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm (RWG)"], ["Mitglieder", "Dr. Götz Ehlerding, Lena Riemenschneider, Christine Schuster, Nina Grote, Jehan Dietrich (alle RWG)"], ["Wahlperiode", "2026–2031"], ["Kontakt", ORTSRAT_KONTAKT]],
         link: { label: "Ortsrat-Termine zeigen", ziel: "#termine", gruppe: "ortsrat" }, idee: true }
     ];
 
@@ -932,7 +932,7 @@
         { label: "Abfuhrtermine (aha)", hinweis: "Restmüll, Bio, Papier und Gelbe Tonne", link: "https://www.aha-region.de/abholtermine/abfuhrkalender", linkText: "Abfuhrkalender öffnen" }
       ] },
       { gruppe: "Im Ort", c: "m1", items: [
-        { label: "Ortsrat Redderse", hinweis: "Ideen, Hinweise und Anliegen", wert: ORTSRAT_MAIL, link: "#mitmachen", linkText: "Zum Formular „Mitmachen & Ideen“", intern: true },
+        { label: "Ortsrat Redderse", hinweis: "Ideen, Hinweise und Anliegen", link: "#mitmachen", linkText: "Zum Formular „Mitmachen & Ideen“", intern: true },
         { label: "Dorfgemeinschaftshaus (DGH)", hinweis: "Tivoli 1, 30989 Gehrden-Redderse" },
         { label: "Private Feiern", hinweis: "Bitte gerne bei Lutz Genzky (Ortsbürgermeister) melden", wert: "lutz.genzky@t-online.de" },
         { label: "Kapelle Redderse", hinweis: "Obernfeldstraße 11, 30989 Gehrden-Redderse" },
