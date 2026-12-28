@@ -17,7 +17,8 @@
       --gelb: #fde490;        /* Akzentfarbe = Januar-Gelb, für Flächen und Linien */
       --gelb-hover: #f9d45c;
       --gelb-soft: #fff6d8;
-      --grau: #e8e6df;        /* Menü und Kalender-Knopf */
+      --grau: #e8e6df;        /* Kalender-Knopf */
+      --grau-hell: #f4f3ef;   /* Menüpunkte oben */
       --grau-hover: #dcd9d0;
       --gelb-text: #6b5200;   /* dunkler Ton dazu, für Schrift und Links */
       --radius: 16px;
@@ -77,9 +78,9 @@
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #e0412c; display: inline-block; margin-left: .2rem; animation: pulse 2s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
     .topnav { display: flex; gap: .3rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
-    .topnav a { text-decoration: none; color: var(--text); font-size: .88rem; font-weight: 800; padding: .3rem .65rem; border-radius: 999px; background: var(--grau); }
-    .topnav a:hover { background: var(--grau-hover); }
-    .pill-btn { border: 1px solid var(--grau); background: var(--grau); border-radius: 999px; padding: .3rem .75rem; font-size: .85rem; font-weight: 700; color: var(--text); }
+    .topnav a { text-decoration: none; color: var(--text); font-size: .88rem; font-weight: 800; padding: .3rem .65rem; border-radius: 999px; background: var(--grau-hell); }
+    .topnav a:hover { background: var(--grau); }
+    .pill-btn { border: 1px solid var(--grau-hell); background: var(--grau-hell); border-radius: 999px; padding: .3rem .75rem; font-size: .85rem; font-weight: 700; color: var(--text); }
     .pill-btn[aria-pressed="true"] { background: var(--gelb); color: var(--gelb-text); border-color: var(--gelb); }
 
     /* ---------- Hero ---------- */
