@@ -74,7 +74,7 @@
     .hero { padding: 2.4rem 0 0; background: #fff; border-bottom: 1px solid var(--border); }
     .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
     .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 400; line-height: 1.08; letter-spacing: -.02em; }
-    .hero h1 strong { font-weight: 800; background: linear-gradient(transparent 62%, var(--gelb) 62%, var(--gelb) 92%, transparent 92%); }
+    .hero h1 strong { font-weight: 800; }
     .hero .claim { font-size: 1.15rem; color: var(--muted); margin-top: .5rem; }
     .hero-badges { display: flex; gap: .8rem; align-items: center; }
     .hero-badges img { width: 110px; height: auto; }
@@ -86,7 +86,11 @@
     .next-label { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; display: table; background: var(--gelb); color: var(--gelb-text); border-radius: 999px; padding: .1rem .7rem; margin-bottom: .3rem; }
     .next-title { font-weight: 800; font-size: 1.15rem; }
     .next-meta { color: var(--muted); font-size: .92rem; }
-    .next-count { margin-left: auto; background: var(--gelb); color: var(--gelb-text); font-weight: 800; border-radius: 12px; padding: .45rem .8rem; font-size: .95rem; white-space: nowrap; }
+    .next-count { margin-left: auto; background: var(--gelb); color: var(--gelb-text); font-weight: 800; border-radius: 16px; padding: .8rem 1.4rem; font-size: 1.5rem; line-height: 1.2; white-space: nowrap; animation: count-pulse 2s ease-in-out infinite; }
+    @keyframes count-pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 212, 92, .7); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(249, 212, 92, 0); }
+    }
 
     .village { display: block; width: 100%; height: auto; margin-top: 1.4rem; }
 
@@ -252,7 +256,7 @@
       .next { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; padding: .85rem 1rem; margin-top: 1.2rem; }
       .next-title { font-size: 1.05rem; }
       .next-meta { font-size: .86rem; }
-      .next-count { margin-left: 0; align-self: start; font-size: .8rem; padding: .3rem .6rem; border-radius: 999px; }
+      .next-count { margin-left: 0; align-self: center; font-size: 1.1rem; padding: .6rem .85rem; border-radius: 14px; }
 
       .village { width: calc(100% + 2rem); max-width: none; margin: 1rem -1rem 0; }
 
