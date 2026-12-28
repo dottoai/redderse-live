@@ -46,6 +46,8 @@
     html.large .hero-badges img { width: 138px; }
     html.large .months { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
     html.large .event { grid-template-columns: 66px 1fr; }
+    html.large .contacts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+    html.large .clubs { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body { -webkit-tap-highlight-color: rgba(253,228,144,.4); }
@@ -122,7 +124,7 @@
     .event.past { opacity: .45; }
     .date-tile { background: var(--mc); color: var(--mt); border-radius: 8px; text-align: center; padding: .3rem 0; font-weight: 800; font-size: .82rem; line-height: 1.2; align-self: start; }
     .date-tile b { display: block; font-size: 1.05rem; color: var(--text); }
-    .ev-title { font-weight: 800; font-size: 1rem; }
+    .ev-title { font-weight: 800; font-size: 1rem; overflow-wrap: anywhere; }
     .ev-title span { font-weight: 400; }
     .ev-desc { font-size: .9rem; color: var(--muted); }
     .ev-meta { display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .86rem; color: var(--muted); margin-top: .15rem; }
@@ -217,6 +219,7 @@
     .club-panel { background: var(--surface); border: 1px solid var(--border); border-top: 6px solid var(--gelb); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem 1.6rem; position: sticky; top: 80px; }
     .club-panel .kicker { margin-bottom: .5rem; }
     .club-panel h3 { font-size: 1.5rem; margin-bottom: .7rem; }
+    .club-panel dd { overflow-wrap: anywhere; }
     .club-panel p { color: #33443a; }
     .club-panel p + p { margin-top: .6rem; }
     .facts { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1.4rem; margin: 1.1rem 0 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .95rem; }
@@ -251,6 +254,7 @@
       html.large .brand img { width: 31px; }
       html.large .event { grid-template-columns: 58px 1fr; }
       html.large .topbar .wrap { flex-wrap: wrap; }
+      html.large .contacts, html.large .clubs { grid-template-columns: minmax(0, 1fr); }
       .wrap { padding: 0 1rem; }
       .topnav a { display: none; }
       .brand img { width: 26px; }
