@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#fde490" />
   <title>Redderse online – Veranstaltungen 2027</title>
-  <meta name="description" content="Das ist los in unserem Dorf: Alle Veranstaltungen, wöchentlichen Termine und Ansprechpartner in Redderse." />
+  <meta name="description" content="Das ist los in unserem Dorf: Alle Veranstaltungen, wöchentlichen Termine und Ansprechpersonen in Redderse." />
   <link rel="icon" href="bilder/wappen.png" />
   <style>
     :root {
@@ -336,7 +336,7 @@
         <a href="#vereine">Vereine &amp; Orte</a>
         <a href="#mitmachen">Mitmachen</a>
         <a href="#service">Gut zu wissen</a>
-        <a href="#kontakte">Ansprechpartner</a>
+        <a href="#kontakte">Ansprechpersonen</a>
         <div class="size" role="group" aria-label="Schriftgröße">
           <button class="pill-btn" id="smallerBtn" type="button" aria-label="Schrift kleiner" title="Schrift kleiner">A−</button>
           <button class="pill-btn" id="largerBtn" type="button" aria-label="Schrift größer" title="Schrift größer">A+</button>
@@ -385,7 +385,7 @@
         <div class="section-head">
           <div>
             <h2 id="weeklyH">Wöchentliche Termine</h2>
-            <p>Regelmäßige Angebote – einfach vorbeikommen und mitmachen.</p>
+            <p>Teilnahme nur für Mitglieder – bei Interesse bitte an die <a href="#kontakte">Ansprechpersonen</a> wenden.</p>
             <button class="btn ghost filter-reset" type="button" hidden></button>
           </div>
         </div>
@@ -477,7 +477,7 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2 id="contactsH">Eure Ansprechpartner</h2>
+            <h2 id="contactsH">Eure Ansprechpersonen</h2>
             <p>Vereine und Institutionen in Redderse</p>
           </div>
         </div>
@@ -510,7 +510,7 @@
 
   <script>
     /* =====================================================================
-       DATEN – Kategorien und Ansprechpartner
+       DATEN – Kategorien und Ansprechpersonen
        time: "HH:MM" oder null (Uhrzeit folgt / „bei Einbruch der Dunkelheit")
        place: null = Ort folgt
        ===================================================================== */
@@ -529,12 +529,13 @@
     let STAND = null;
 
     const CONTACTS = [
-      { name: "Lutz Genzky", role: "Ortsbürgermeister", org: "Wählergemeinschaft Redderse", email: "lutz.genzky@t-online.de" },
+      { name: "Lutz Genzky", role: "Ortsbürgermeister", org: "Redderser Wählergemeinschaft", phone: "0160 90217927", email: "lutz.genzky@t-online.de" },
       { name: "Rüdiger Korsmeyer", role: "Ortsbrandmeister", org: "Freiwillige Feuerwehr", phone: "05108 3818", email: "hannopost@gmx.de" },
       { name: "Gesa Rosentreter", role: "1. Vorsitzende", org: "DRK-Ortsverband", phone: "05108 1547", email: "legeto@web.de" },
       { name: "Simone Weigand", role: "1. Vorsitzende", org: "SSG (Spiel- und Sportgemeinschaft)", phone: "0173 2330136", email: "simoneweigand71@web.de" },
-      { name: "Martina Winterberg", role: "1. Vorsitzende", org: "Kapellenvorstand", phone: "05108 3262", email: "tine-winterberg@t-online.de" },
-      { name: "Marvin Korsmeyer", role: "Jugendsprecher/in", org: "Freiwillige Feuerwehr" }
+      { name: "Martina Winterberg", role: "Vorsitzende", org: "Kapellenvorstand", phone: "05108 3262", email: "tine-winterberg@t-online.de" },
+      { name: "Marvin Korsmeyer", role: "Jugendsprecher", org: "Freiwillige Feuerwehr" },
+      { name: "Luisa Bergmann", role: "Jugendsprecherin", org: "Freiwillige Feuerwehr" }
     ];
 
     const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
@@ -565,8 +566,8 @@
           const y = e.d.getFullYear(), es = easterSunday(y);
           const thu = new Date(y, es.getMonth(), es.getDate() - 3), mon = new Date(y, es.getMonth(), es.getDate() + 1, 23, 59);
           const day = new Date(e.d.getFullYear(), e.d.getMonth(), e.d.getDate());
-          if (day >= thu && day <= mon) {
-            e.section = y + "-ostern"; e.sectionLabel = "Osterwochenende"; e.color = "ost"; e.sectionSort = +thu;
+          if (day >= thu && day <= mon && e.ostern !== false) {
+            e.section = y + "-ostern"; e.sectionLabel = "Ostern"; e.color = "ost"; e.sectionSort = +thu;
           } else {
             const m = e.d.getMonth();
             e.section = y + "-" + m; e.sectionLabel = MONTHS[m]; e.color = "m" + m; e.sectionSort = +new Date(y, m, 1);
@@ -636,7 +637,7 @@
                 <div class="ev-title">${esc(e.title)}${e.desc && e.desc.length < 30 ? ` <span>${e.desc.startsWith("mit") ? "" : "– "}${esc(e.desc)}</span>` : ""}</div>
                 <span class="sr-only">${esc(fmtDateLong(e))}</span>
                 ${e.desc && e.desc.length >= 30 ? `<div class="ev-desc">${esc(e.desc)}</div>` : ""}
-                <div class="ev-meta"><span>${timeHtml(e)}</span><span>${placeHtml(e.place)}</span></div>
+                <div class="ev-meta"><span>${timeHtml(e)}</span><span>${placeHtml(e.place)}</span>${e.mitglieder ? "<span>nur für Mitglieder</span>" : ""}</div>
                 <div class="ev-tags">
                   <span class="tag">${esc(GROUPS[e.group])}</span>
                   ${isPast(e) ? "" : `<button class="mini" type="button" data-ics="${e.id}" aria-label="${esc(e.title)} in den Kalender">+ Kalender</button>
@@ -765,7 +766,7 @@
       lines.push(
         `SUMMARY:${icsEsc(e.title)}`,
         `LOCATION:${icsEsc((e.place ? e.place + ", " : "") + "Redderse")}`,
-        `DESCRIPTION:${icsEsc([e.desc, e.timeText, "Veranstalter: " + GROUPS[e.group], "Aktuelle Infos: www.redderse-online.de"].filter(Boolean).join("\n"))}`,
+        `DESCRIPTION:${icsEsc([e.desc, e.timeText, e.mitglieder && "Teilnahme nur für Mitglieder", "Veranstalter: " + GROUPS[e.group], "Aktuelle Infos: www.redderse-online.de"].filter(Boolean).join("\n"))}`,
         "END:VEVENT"
       );
       return lines.join("\r\n");
@@ -839,7 +840,7 @@
     const CLUBS = [
       { id: "neu", titel: "Neu in Redderse", kurz: "Direkter Draht zum Ortsrat & offener Einstieg ins Dorfleben.", rubrik: "Herzlich willkommen",
         absaetze: [
-          "Herzlich willkommen in Redderse (Stadt Gehrden)! Unsere Dorfveranstaltungen und die regelmäßigen Vereinsangebote stehen ausdrücklich allen Einwohnerinnen und Einwohnern offen – auch ganz ohne Vereinsmitgliedschaft.",
+          "Herzlich willkommen in Redderse (Stadt Gehrden)! Unsere Dorfveranstaltungen stehen ausdrücklich allen Einwohnerinnen und Einwohnern offen – auch ganz ohne Vereinsmitgliedschaft. Die wöchentlichen Angebote richten sich an Mitglieder, bei Interesse helfen die Ansprechpersonen gern weiter.",
           "Diese Terminseite bündelt alle wichtigen Termine, Angebote und Ansprechstellen für Jung und Alt an einem Ort."
         ],
         fakten: [["Ortsbürgermeister", "Lutz Genzky"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm"], ["Kontakt Ortsrat", ORTSRAT_KONTAKT]],
@@ -849,12 +850,12 @@
           "Die Freiwillige Feuerwehr Redderse sorgt verlässlich für Brandschutz und Hilfeleistung im Ortsteil und prägt das Gemeinschaftsleben durch Übungsabende, Jugendarbeit und dörfliche Feste.",
           "Neue Gesichter – ob in der Jugendfeuerwehr oder als Quereinsteiger in der aktiven Einsatzabteilung – sind jederzeit herzlich willkommen, unverbindlich vorbeizuschauen."
         ],
-        fakten: [["Ortsbrandmeister", "Rüdiger Korsmeyer"], ["Regelmäßige Termine", "Dienstabend mittwochs um 17:15 Uhr, Jugendfeuerwehr jeden 2. Mittwoch um 17:15 Uhr"], ["Standort", "Feuerwehrgerätehaus Redderse, Wiesenstraße"]],
+        fakten: [["Ortsbrandmeister", "Rüdiger Korsmeyer"], ["Regelmäßige Termine", "Dienstabend mittwochs um 17:15 Uhr, Jugendfeuerwehr jeden 2. Mittwoch von 17:15 bis 19:00 Uhr"], ["Standort", "Feuerwehrgerätehaus Redderse, Wiesenstraße"]],
         link: { label: "Feuerwehr-Termine zeigen", ziel: "#termine", gruppe: "feuerwehr" } },
       { id: "sport", titel: "Sport & SSG Redderse", kurz: "Kinderturnen, Yoga, Tischtennis & Fitness direkt im Dorf.", rubrik: "Bewegung für alle Generationen",
         absaetze: [
           "Bei der SSG Redderse stehen Spaß an Bewegung, Gesundheit und ein unkompliziertes Miteinander im Vordergrund – vom Kinderturnen über entspanntes Yoga und Fitness bis zum offenen Tischtennis-Abend im DGH.",
-          "Du möchtest einfach mal hineinschnuppern? Komm gern zu einer der wöchentlichen Runden dazu – die konkreten Sparten-Kontakte werden nach finaler Vereinsabstimmung ergänzt."
+          "Die wöchentlichen Runden sind für Mitglieder. Du hast Interesse? Melde dich gern bei Simone Weigand – die konkreten Sparten-Kontakte werden nach finaler Vereinsabstimmung ergänzt."
         ],
         fakten: [["1. Vorsitzende", "Simone Weigand"], ["2. Vorsitzende", "Valeska Peinemann & Jehan Dietrich"], ["Kontakt", "0173 2330136"], ["E-Mail", "simoneweigand71@web.de"]],
         link: { label: "Sportangebote im Wochenplan", ziel: "#woechentlich", gruppe: "vereine" } },
@@ -872,10 +873,10 @@
         ],
         fakten: [["Kapellenvorstand", "Martina Winterberg"], ["Kapelle", "Obernfeldstraße 11, 30989 Gehrden-Redderse"], ["DGH", "Tivoli 1, 30989 Gehrden-Redderse"], ["DGH-Belegung", "Abstimmung über den Ortsrat & DGH-Plan"]],
         link: { label: "Termine der Kapelle zeigen", ziel: "#termine", gruppe: "kapelle" } },
-      { id: "ortsrat", titel: "Ortsrat Redderse", kurz: "Öffentliche Sitzungen, Stuhlkreise & offenes Ohr fürs Dorf.", rubrik: "Kommunalpolitik vor Ort",
+      { id: "ortsrat", titel: "Ortsrat Redderse", kurz: "Öffentliche Sitzungen, Dialogrunden & offenes Ohr fürs Dorf.", rubrik: "Kommunalpolitik vor Ort",
         absaetze: [
           "Der Ortsrat Redderse vertritt die Anliegen unserer Ortschaft gegenüber der Stadt Gehrden und unterstützt Vereine, Nachbarschaften sowie gemeinschaftliche Projekte.",
-          "Ob bei öffentlichen Ortsratssitzungen, im lockeren Stuhlkreis oder bei der Ortsbegehung – bring dich gerne ein!"
+          "Ob bei öffentlichen Ortsratssitzungen, in der lockeren Dialogrunde oder bei der Ortsbegehung – bring dich gerne ein!"
         ],
         fakten: [["Ortsbürgermeister", "Lutz Genzky (RWG)"], ["Stellv. Ortsbürgermeister", "Wolfgang Sturm (RWG)"], ["Mitglieder", "Dr. Götz Ehlerding, Lena Riemenschneider, Christine Schuster, Nina Grote, Jehan Dietrich (alle RWG)"], ["Wahlperiode", "2026–2031"], ["Kontakt", ORTSRAT_KONTAKT]],
         link: { label: "Ortsrat-Termine zeigen", ziel: "#termine", gruppe: "ortsrat" }, idee: true }

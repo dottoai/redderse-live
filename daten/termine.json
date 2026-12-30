@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-16T20:12:04.856Z",
+  "stand": "2026-12-30T13:49:27.000Z",
   "quelle": "flyer",
   "termine": [
     {
@@ -26,12 +26,13 @@
       "title": "Jahreshauptversammlung FFW",
       "place": "DGH",
       "group": "feuerwehr",
-      "pitch": "Die Feuerwehr ist für uns alle da. Hier erfährst du aus erster Hand, was im letzten Jahr los war und was ansteht. Zeig mit deinem Besuch, dass dir unsere Wehr am Herzen liegt."
+      "pitch": "Die Feuerwehr ist für uns alle da. Hier erfährst du als Mitglied aus erster Hand, was im letzten Jahr los war und was ansteht. Zeig mit deinem Besuch, dass dir unsere Wehr am Herzen liegt.",
+      "mitglieder": true
     },
     {
       "date": "2027-02-21",
       "time": "15:00",
-      "title": "Bücherbörse im Dorfcafé",
+      "title": "Dorfcafé mit Büchertausch",
       "place": "DGH",
       "group": "dorf",
       "pitch": "Stöbern, tauschen, schmökern: Bring ausgelesene Bücher mit und nimm neue Lieblingsgeschichten mit nach Hause. Dazu nette Gespräche im Dorfcafé – der perfekte Sonntagnachmittag."
@@ -50,7 +51,8 @@
       "title": "Jahreshauptversammlung SSG",
       "place": "DGH",
       "group": "vereine",
-      "pitch": "Sport verbindet – und die SSG macht es möglich. Erfahre, was im Verein läuft, bring deine Ideen ein und gestalte das Sportangebot im Dorf mit."
+      "pitch": "Sport verbindet – und die SSG macht es möglich. Als Mitglied erfährst du, was im Verein läuft, und kannst deine Ideen einbringen. Gestalte das Sportangebot im Dorf mit.",
+      "mitglieder": true
     },
     {
       "date": "2027-03-12",
@@ -58,14 +60,15 @@
       "title": "Jahreshauptversammlung DRK",
       "place": "DGH",
       "group": "vereine",
-      "pitch": "Helfen ist Ehrensache. Beim DRK-Ortsverband erfährst du, was das Team das Jahr über leistet und wie du dich einbringen kannst. Jede helfende Hand zählt."
+      "pitch": "Helfen ist Ehrensache. Als Mitglied erfährst du, was das Team das Jahr über leistet und wie du dich einbringen kannst. Jede helfende Hand zählt.",
+      "mitglieder": true
     },
     {
       "date": "2027-03-20",
       "time": "09:00",
       "end": "12:00",
       "title": "Redderse räumt auf",
-      "place": "Treffen am DGH",
+      "place": "Start am DGH",
       "group": "ortsrat",
       "pitch": "Ein sauberes Dorf ist ein schönes Dorf. Pack mit an, triff deine Nachbarn und sieh am Ende, was wir gemeinsam geschafft haben. Jede Hand macht einen Unterschied."
     },
@@ -75,7 +78,8 @@
       "title": "Kniffelturnier",
       "place": "DGH",
       "group": "dorf",
-      "pitch": "Würfelglück und ein bisschen Taktik: Beim Kniffelturnier ist alles drin, vom Kniffel im ersten Wurf bis zum spannenden Finale. Würfel mit und genieß einen geselligen Abend."
+      "pitch": "Würfelglück und ein bisschen Taktik: Beim Kniffelturnier ist alles drin, vom Kniffel im ersten Wurf bis zum spannenden Finale. Würfel mit und genieß einen geselligen Abend.",
+      "ostern": false
     },
     {
       "date": "2027-03-25",
@@ -99,7 +103,7 @@
       "date": "2027-03-29",
       "time": "10:00",
       "end": "11:00",
-      "title": "Osterkörbchen suchen",
+      "title": "Osterkörbchensuche",
       "place": "Kapelle",
       "group": "kapelle",
       "pitch": "Wo hat sich der Osterhase nur versteckt? Für die Kinder beginnt der Ostermontag mit einer spannenden Suche – leuchtende Augen garantiert."
@@ -116,11 +120,11 @@
     {
       "date": "2027-04-12",
       "time": "19:00",
-      "title": "Stuhlkreis",
-      "desc": "Bürgerrunde mit dem Ortsrat",
+      "title": "Dialogrunde",
+      "desc": "mit dem Ortsrat",
       "place": "DGH",
       "group": "ortsrat",
-      "pitch": "Deine Meinung zählt! Ganz ungezwungen im Kreis mit dem Ortsrat sprechen – über Ideen, Wünsche und alles, was dich im Dorf bewegt."
+      "pitch": "Deine Meinung zählt! Ganz ungezwungen mit dem Ortsrat sprechen – über Ideen, Wünsche und alles, was dich im Dorf bewegt."
     },
     {
       "date": "2027-04-30",
@@ -145,7 +149,7 @@
       "time": "11:00",
       "title": "Ortsbegehung",
       "desc": "mit dem Ortsrat",
-      "place": "Treffen am DGH",
+      "place": "Start am DGH",
       "group": "ortsrat",
       "pitch": "Mit offenen Augen durchs Dorf: Zeig dem Ortsrat, wo es hakt und was schöner werden kann. Gemeinsam unterwegs sehen wir mehr."
     },
@@ -167,7 +171,7 @@
       "to": "19:30",
       "place": "DGH",
       "group": "vereine",
-      "pitch": "Der perfekte Start in die Woche! Eine Stunde Bewegung, gute Laune und nette Leute aus dem Dorf – ganz egal, wie fit du gerade bist. Sportsachen einpacken und einfach vorbeikommen."
+      "pitch": "Der perfekte Start in die Woche! Eine Stunde Bewegung, gute Laune und nette Leute aus dem Dorf – ganz egal, wie fit du gerade bist. Interesse? Melde dich bei der SSG."
     },
     {
       "weekday": 2,
@@ -176,7 +180,7 @@
       "to": "19:00",
       "place": "DGH",
       "group": "vereine",
-      "pitch": "Durchatmen, abschalten, ankommen. Nach einem langen Tag tut eine Stunde nur für dich richtig gut. Ob Anfänger oder geübt – roll die Matte aus und mach einfach mit."
+      "pitch": "Durchatmen, abschalten, ankommen. Nach einem langen Tag tut eine Stunde nur für dich richtig gut. Ob Anfänger oder geübt – melde dich bei der SSG und roll die Matte aus."
     },
     {
       "weekday": 2,
@@ -185,16 +189,16 @@
       "to": "22:00",
       "place": "DGH",
       "group": "vereine",
-      "pitch": "Schläger raus, Spaß rein! Ob Schmetterball-Profi oder erstes Ping-Pong – an der Platte zählt der Spaß. Komm vorbei und spiel eine Runde mit."
+      "pitch": "Schläger raus, Spaß rein! Ob Schmetterball-Profi oder erstes Ping-Pong – an der Platte zählt der Spaß. Interesse? Melde dich bei der SSG."
     },
     {
       "weekday": 3,
       "title": "Kinderturnen (4 bis 6 Jahre)",
       "from": "15:45",
       "to": "16:45",
-      "place": "DGH oder bei schönem Wetter auf dem Boka",
+      "place": "DGH oder bei schönem Wetter auf dem Boker",
       "group": "vereine",
-      "pitch": "Toben, klettern, balancieren! Hier können sich die Kleinen so richtig austoben, Neues ausprobieren und Freundschaften schließen. Bei Sonne geht’s raus auf den Boka."
+      "pitch": "Toben, klettern, balancieren! Hier können sich die Kleinen so richtig austoben, Neues ausprobieren und Freundschaften schließen. Bei Sonne geht’s raus auf den Boker."
     },
     {
       "weekday": 3,
@@ -203,17 +207,17 @@
       "to": "20:00",
       "place": "DGH",
       "group": "vereine",
-      "pitch": "Halbzeit der Woche – Zeit für dich! Gemeinsam schwitzen, lachen und dranbleiben macht im Team einfach mehr Spaß. Schau vorbei, wir freuen uns auf dich."
+      "pitch": "Halbzeit der Woche – Zeit für dich! Gemeinsam schwitzen, lachen und dranbleiben macht im Team einfach mehr Spaß. Interesse? Melde dich bei der SSG, wir freuen uns auf dich."
     },
     {
       "weekday": 3,
       "title": "Jugendfeuerwehr und Kleinlöschmeisterdienst",
       "from": "17:15",
-      "to": null,
+      "to": "19:00",
       "note": "zweiwöchentlich",
       "place": "Gerätehaus FFW",
       "group": "feuerwehr",
-      "pitch": "Teamgeist, Technik und echte Abenteuer! Hier lernst du, wie die Feuerwehr arbeitet, und erlebst eine Gemeinschaft, die zusammenhält. Neugierig? Komm zum Reinschnuppern vorbei."
+      "pitch": "Teamgeist, Technik und echte Abenteuer! Hier lernst du, wie die Feuerwehr arbeitet, und erlebst eine Gemeinschaft, die zusammenhält. Neugierig? Melde dich bei Marvin oder Luisa."
     }
   ]
 }
